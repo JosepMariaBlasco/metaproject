@@ -6,8 +6,8 @@ Read this when you are about to write or edit the current
 handoff. The mechanics of archiving (when and how to archive, how
 to name, how to check continuity) are in `setup.md`, under *At the
 end of each session* (or that section's title in the state's
-language, if `setup.md` is translated), and summarised in `handoffs/readme.md` — this
-skill is about what goes inside the file.
+language, if `setup.md` is translated). This skill is about what
+goes inside the file.
 
 ## Purpose of a handoff
 

@@ -1,7 +1,6 @@
 # update
 
-Synchronises a project's skills, and its copy of `handoffs/readme.md`,
-with their upstreams. Not a blind
+Synchronises a project's skills with their upstreams. Not a blind
 copy — it is an intelligent diff that respects local changes.
 
 A project's skills have three origins, and each is synchronised
@@ -18,17 +17,16 @@ language reference, a deployment recipe, a publishing pipeline) are
 not part of the framework: they are published and maintained in
 their own collections, and a project imports the ones it uses.
 
-Besides the core skills, Metaproject distributes one file outside
-`skills/` that projects carry as a copy: **`handoffs/readme.md`**,
-the description of the handoff mechanics. It holds nothing specific
-to the project, so it is synchronised with the core layer (see
-step 2).
+The core skills are the only files Metaproject distributes as
+copies. (Until release 5.7 a second one, `handoffs/readme.md`,
+restated the handoff mechanics; the standard has dropped it — see
+step 2.)
 
 ## Procedure
 
 ### 1. Obtain the upstreams
 
-- **Core:** Metaproject's `skills/core/` and `handoffs/readme.md`,
+- **Core:** Metaproject's `skills/core/`,
   from the framework zip or a clone of its repository.
 - **Imported:** for each distinct collection named in the router's
   **Source** column, obtain an exact copy of its skills — the
@@ -59,13 +57,12 @@ For imported skills, compare only against the collection the skill
 declares; a skill that is new in a collection the project does not
 use is not news for this project.
 
-**`handoffs/readme.md`.** Compare it with Metaproject's. If it
-differs, show the user the difference and propose replacing it with
-Metaproject's copy (translated, if the project keeps its state in
-another language, but with the same substance). A stale copy is not
-harmless: earlier versions of this file described rules the standard
-has since changed (a per-day counter, archiving by moving), and they
-contradict the project's own `setup.md`.
+**`handoffs/readme.md`.** If the project still has one, propose to
+the user removing it: since release 5.7 it is not part of the
+standard. Remove it only if the user agrees; if not, leave it as it
+is. The handoff mechanics are written in `setup.md` only; the
+copy could drift from them, its name clashed with the startup file,
+and it sorted after the handoffs.
 
 **A *Modified* imported skill that the project extended.** A common
 case: the project's copy is an older version of the upstream skill,

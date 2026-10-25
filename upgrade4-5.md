@@ -67,8 +67,9 @@ erosion across repackagings.
 The closing protocol also says, from v5.2 on, what has always been
 the practice: a session closes only when the user asks, and a pause
 is not a close. And the project's `handoffs/readme.md`, which
-describes the same mechanics and had never been refreshed after
-`create`, is brought in line with Metaproject's.
+restated the same mechanics and had never been refreshed after
+`create`, is removed, with the user's agreement: since release 5.7 the standard has no such
+file, and `setup.md` is the only place the mechanics are written.
 
 ### 5. Intermediate packaging, and the interim inbox file
 
@@ -176,15 +177,17 @@ If the setup carries a hand-adopted *Session startup* section or
 closing rules, replace them with the template's wording rather than
 keeping two versions.
 
-### 3. Create or replace `handoffs/readme.md`
+### 3. Remove `handoffs/readme.md`
 
-Create or replace `/home/claude/state/handoffs/readme.md` with Metaproject's
-`handoffs/readme.md` (translated, if the project's state is in
-another language, keeping the substance). The project's copy was
-made when the project was created, and nothing has refreshed it
-since: depending on its age it may still say that archiving means
-moving, or describe a per-day counter. Left as it is, it contradicts
-the closing protocol just written into `setup.md`.
+If `/home/claude/state/handoffs/readme.md` exists, propose to the
+user removing it, and remove it when the user agrees. It was a copy
+of the handoff mechanics made when the project was created; nothing
+refreshed it, so depending on its age it may say that archiving
+means moving, or describe a per-day counter, against the closing
+protocol just written into `setup.md`. Since release 5.7 the
+standard has no such file: its name clashed with the startup file,
+and it sorted after the handoffs, so a listing's last line was not
+the highest handoff. `handoffs/` holds handoffs only.
 
 ### 4. Update `conventions.md`
 
@@ -281,7 +284,8 @@ Change the version marker near the top of `setup.md` from
   startup reads, the *Intermediate packaging* section, and the v5
   closing protocol, opening with the close-only-when-asked rule (no
   "archiving means moving" left anywhere).
-- `handoffs/readme.md` matches Metaproject's.
+- `handoffs/` holds handoffs only (no `readme.md`), unless the user
+  chose to keep it.
 - `conventions.md` has the standard conventions that apply.
 - Every skill outside `core/` and `personal/` has a router row in
   *Imported* with a **Source**, or the user has decided what to do
@@ -292,7 +296,8 @@ Change the version marker near the top of `setup.md` from
 
 The v5 closing protocol stops at any gap in the handoff sequence.
 States that lost handoffs before v5 will hit it at the close of this
-very session. Run the continuity check now, show the user any gap,
+very session. Run the continuity check now (the command in the
+closing protocol just written into `setup.md`), show the user any gap,
 and, for each one the user confirms as lost for good, write the
 tombstone described in the closing protocol. Then the close can go
 ahead.

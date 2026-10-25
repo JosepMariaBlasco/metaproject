@@ -40,12 +40,12 @@ it never goes into this repository.
 | The four startup reads | `templates/setup-*.md` (*What to read on startup*) | `templates/closing/readme.md`, `audit.md`, `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md` |
 | Nothing about startup in the project instructions; the harmless line | `create.md` (step 5) | `templates/setup-*.md`, `migrate.md` (phase 6), `upgrade4-5.md`, `audit.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
 | Inbox files (`pending-tasks`, `framework-feedback`, `interim-vN`) | `templates/setup-*.md` (*Inbox files*) | `audit.md`, `upgrade.md`, `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
-| Closing: only when the user asks; numbering; continuity check; tombstones; archive by copy; packaging, and delivering with the environment's file-sending tool when there is one; handoffs kept in the zip; readme loose; commit and push (external) | `templates/setup-*.md` (*At the end of each session*) | `handoffs/readme.md` (handoff part), `skills/core/write-handoff.md` (pointer), `audit.md`, `create.md`, `README.md`, `migrate.md` (phase 5), `upgrade.md` (step 7), `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
+| Closing: only when the user asks; numbering; continuity check (and its command); tombstones; archive by copy; packaging, and delivering with the environment's file-sending tool when there is one; handoffs kept in the zip; readme loose; commit and push (external) | `templates/setup-*.md` (*At the end of each session*) | `skills/core/write-handoff.md` (pointer), `audit.md`, `create.md`, `README.md`, `migrate.md` (phase 5), `upgrade.md` (step 7), `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
 | Intermediate packaging | `templates/setup-*.md` (*Intermediate packaging*) | `templates/conventions.md`, `upgrade4-5.md`, `audit.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
 | Zip names (`slug-state-YYYYMMDD-vN.zip`, `…-interim.zip`) | `templates/setup-*.md` | `templates/closing/readme.md` (patterns), `create.md`, `migrate.md`, `doc/quickstart.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
-| State structure (which files, which are inbox files) | `templates/setup-*.md` (*State files*) | `create.md`, `migrate.md`, `audit.md`, `templates/README.md`, `templates/handoff.md`, `doc/concepts.md` |
+| State structure (which files, which are inbox files; `handoffs/` holds handoffs only) | `templates/setup-*.md` (*State files*) | `create.md`, `migrate.md`, `audit.md`, `update.md`, `upgrade4-5.md`, `templates/README.md`, `templates/handoff.md`, `doc/concepts.md` |
 | Skill layers (core, imported with **Source**, personal) | `update.md` | `templates/router.md`, `create.md`, `migrate.md`, `audit.md`, `upgrade4-5.md`, `skills/README.md`, `doc/concepts.md`, `doc/skill-collections.md`, `doc/operations.md` |
-| Files distributed as copies (`skills/core/`, `handoffs/readme.md`) | `update.md` | `create.md`, `migrate.md`, `audit.md`, `upgrade.md`, `upgrade4-5.md`, `skills/README.md`, `doc/operations.md` |
+| Files distributed as copies (`skills/core/` only) | `update.md` | `create.md`, `migrate.md`, `audit.md`, `upgrade.md`, `upgrade4-5.md`, `skills/README.md`, `doc/operations.md` |
 | Audit observes first and fixes only what the user approves, comparing with the templates (three kinds of difference) and the skills with their upstreams; a state already current goes to `audit`, not `upgrade` | `audit.md` | `upgrade.md` (current version), `doc/operations.md`, `doc/troubleshooting.md` (and this file, *Maintenance releases*) |
 | Standard conventions | `templates/conventions.md` | `audit.md`, `upgrade4-5.md`, `doc/sessions.md` (and this file, for git attribution) |
 
@@ -55,5 +55,5 @@ Not in the table, and not to be edited for coherence: `article.md`
 transition).
 
 The maintainer's own state is an instance of these templates too:
-its `setup.md`, `closing/readme.md` and `handoffs/readme.md` must
+its `setup.md` and `closing/readme.md` must
 follow a change to the standard. That lives outside this repository.

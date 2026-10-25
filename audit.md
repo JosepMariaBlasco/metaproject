@@ -26,7 +26,6 @@ state/
 ├── closing/
 │   └── readme.md           (startup file)
 ├── handoffs/
-│   ├── readme.md
 │   └── handoff-*.md
 └── skills/
     ├── core/               (distributed, metaproject's own)
@@ -132,17 +131,18 @@ audit proceeds.
   (what's been done, what's left)?
 - Do the archived handoffs follow the naming convention
   (`handoff-YYYYMMDD-vN.md`)?
-- Is the sequence continuous? List the `vN` of the archived
-  handoffs and report any number missing between v1 and the
-  highest. A gap is a lost handoff; report it, do not try to fill
+- Is the sequence continuous? Run the command of the continuity
+  check in the setup template's closing protocol and report any
+  number missing between v1 and the highest, or repeated. A gap is a lost handoff; report it, do not try to fill
   it. (A *tombstone* — a `handoff-…-vK.md` titled `# Handoff vK —
   lost` — is a gap the user has already confirmed; it is not a
   deviation.)
-- Is `handoffs/readme.md` the same as Metaproject's (or a
-  translation with the same substance)? Projects keep it as a copy
-  made when they were created, and an old one may describe rules the
-  standard has dropped (a per-day counter, archiving by moving).
-  Report any difference; `update` proposes replacing it.
+- Does `handoffs/` hold anything other than handoffs (and
+  tombstones, and `-recovered` copies)? A `handoffs/readme.md` is a
+  file the standard dropped in release 5.7: it restated the mechanics
+  of `setup.md` and could drift from them, its name clashed with the
+  startup file, and it sorted after the handoffs. Report it (*Fixing*
+  offers to remove it). Report anything else there too.
 
 ### Router
 
@@ -325,11 +325,13 @@ changes. Aligning is optional: wording left as it is still conforms.
 
 Some deviations are not fixed by editing the state here:
 
-- **A skill or a copy that differs from its upstream.** A core
-  skill or an imported skill that is not the same as its upstream,
-  or a `handoffs/readme.md` that differs from Metaproject's (in
-  substance, if translated): the fix is `update.md`, which compares them
+- **A skill that differs from its upstream.** A core skill or an
+  imported skill that is not the same as its upstream: the fix is
+  `update.md`, which compares them
   and asks about each difference. Offer to run it.
+- **A `handoffs/readme.md`.** Propose removing it, and remove it
+  only if the user agrees; if not, propose recording in the
+  conventions that it is kept on purpose.
 - **A gap in the handoff sequence.** Never filled. If the user
   confirms that the handoff is lost for good, write a tombstone, as
   the closing protocol of the setup template describes (a file

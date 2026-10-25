@@ -104,7 +104,8 @@ handoff and delete the file.
 - `conventions.md` — working conventions, terminology.
 - `todo.md` — to-do list ordered by priority.
 - `agents.md` — map of the project's material.
-- `handoffs/` — handoff history. No handoff is ever deleted —
+- `handoffs/` — handoff history: handoffs, tombstones and
+  `-recovered` copies, nothing else. No handoff is ever deleted —
   they constitute the project's memory.
 - `skills/` — skill collection. See the router for the structure
   and what is active.
@@ -194,13 +195,42 @@ intermediate packaging) and wait for the answer.
   (see the `interim-vN.md` inbox file). Each handoff is archived
   under the number and date of the session that wrote it.
 
-* **Verify handoff continuity before archiving.** List
-  `/home/claude/state/handoffs/` and confirm that the incoming
-  handoff's number vN is exactly the next after the highest archived
-  one, with no number missing below it. If you find a gap or any
-  other break in the sequence, **stop**: do not archive, do not
-  package, do not close. Tell the user exactly what you found and
-  wait for their explicit decision.
+* **Verify handoff continuity before archiving.** Take the numbers
+  from the file names, not from the order of a listing: sorted by
+  name, the archive goes by date, and on the same day `v10` comes
+  before `v9`.
+
+  ```bash
+  H=/home/claude/state/handoffs
+  mkdir -p "$H"
+  ls "$H" \
+    | sed -n 's/^handoff-[0-9]\{8\}-v\([1-9][0-9]*\)\.md$/\1/p' \
+    | sort -n \
+    | awk 'function gap(a, b) { print "missing: v" a (a < b ? " to v" b : "") }
+           NR == 1 && $1 > 1    { gap(1, $1 - 1) }
+           NR > 1 && $1 == p    { print "twice: v" p }
+           NR > 1 && $1 > p + 1 { gap(p + 1, $1 - 1) }
+           { p = $1 }
+           END { print (NR ? "highest archived: v" p : "no archived handoff") }'
+  ls -A "$H" | grep -v -E '^handoff-[0-9]{8}-v[1-9][0-9]*(-recovered)?\.md$' \
+    || echo "nothing else in handoffs/"
+  ```
+
+  The first part reports every missing number, any number that two
+  handoffs share, and the highest archived. A tombstone counts as
+  its number; a `-recovered` copy counts only beside its tombstone,
+  so it is not counted twice. Confirm that nothing is missing or
+  repeated and that the incoming handoff's number vN is exactly the
+  highest archived plus one (v1, if there is no archived handoff).
+  If you find a gap or any other break in the sequence, **stop**: do
+  not archive, do not package, do not close. Tell the user exactly
+  what you found and wait for their explicit decision.
+
+  The second part lists anything in `handoffs/` that is not a
+  handoff; the folder holds handoffs only. Tell the user about
+  anything it lists. A `readme.md` there was left by a state older than release
+  5.7: it can be removed with the user's agreement (`audit`
+  offers it).
 
   If the user confirms that a missing handoff is lost for good,
   write a **tombstone** in its place, so that the sequence is

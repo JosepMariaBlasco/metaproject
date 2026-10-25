@@ -112,7 +112,7 @@ with the user's approval, what it finds.
 
 6. **Propose running `update`.** After the final hop, the state
    is *structurally* at the current standard but its distributed
-   content (skills, `handoffs/readme.md`) may not yet be — only `update` synchronises
+   content (the skills) may not yet be — only `update` synchronises
    that. Propose to the user running `update` now, in the same
    session.
 

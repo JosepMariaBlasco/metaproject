@@ -5,6 +5,36 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
+## v5.7 — 25/10/2026
+
+A maintenance release of standard **v5**, with no new upgrade step,
+from a project's feedback.
+
+**`handoffs/readme.md` is dropped.** It restated the handoff mechanics
+of `setup.md` (a second copy, which had already drifted once, see
+v5.2); its name clashed with the startup file, `closing/readme.md`;
+and, sorted by name, it came after every handoff, so the last line of
+a listing of `handoffs/` was not the highest handoff. The mechanics are
+now written in `setup.md` only, and `handoffs/` holds handoffs only.
+`create` and `migrate` no longer copy the file, `upgrade4-5` removes
+it, and `update` and `audit` offer to remove it from states that have
+it. The core skills are now the only files distributed as copies.
+
+**The continuity check has a command.** The closing protocol of the
+setup templates now gives one that takes the numbers from the file
+names (a listing sorted by name goes by date, and puts `v10` before
+`v9` on the same day), counts tombstones and `-recovered` copies,
+reports every missing or repeated number and the highest archived
+one, and lists anything in `handoffs/` that is not a handoff. `audit`
+uses the same command.
+
+**`write-handoff`** no longer points to `handoffs/readme.md`.
+
+**If your state is already at v5**, run `audit` and accept the fixes
+you want: it offers to remove `handoffs/readme.md` and to bring the
+continuity check's command into `setup.md`; `write-handoff.md` comes
+through `update`.
+
 ## v5.6 — 24/10/2026
 
 A maintenance release of standard **v5**, with no new upgrade step.

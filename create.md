@@ -85,8 +85,7 @@ state/
 ├── todo.md
 ├── closing/
 │   └── readme.md       — the startup file, handed over at each session
-├── handoffs/
-│   └── readme.md
+├── handoffs/           — archived handoffs (none yet)
 └── skills/
     ├── core/               — distributed with Metaproject, synchronised by `update`
     ├── personal/           — empty, for the project's own material
@@ -118,9 +117,6 @@ external project, remove from it everything about the project zip
 (the sentence about it, and every line of the guard that handles `$P`): the project
 is obtained as *Project setup* says, and a stray project zip uploaded
 out of habit must not be unpacked over it.
-
-For `handoffs/readme.md`, copy the one from Metaproject
-directly.
 
 For `skills/`, copy `skills/core/` from Metaproject and create
 an empty `skills/personal/` as the space for anything
