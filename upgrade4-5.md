@@ -104,9 +104,10 @@ Throughout, use the templates of the Metaproject version you are
 upgrading to as the canonical wording: `templates/closing/readme.md`,
 `templates/setup-standalone.md` or `templates/setup-external.md`
 (whichever matches the project's hosting, which may not be what
-the old setup said: a project whose material lives in repositories
-and that never shipped a project zip is external, even if its setup
-was written standalone-style; a project kept in a repository that
+the old setup said: a project whose material lives in repositories,
+or is downloaded from a server when the session needs it, and that
+never shipped a project zip is external, even if its setup was
+written standalone-style; a project kept in a repository that
 also delivers a backup zip of it at every close is external too,
 with the backup kept as a project-specific step, as
 `doc/concepts.md` explains), `templates/conventions.md`
@@ -168,9 +169,12 @@ adjusting names and wording to the project:
   environment's file-sending tool when there is one, the check of
   handoffs in the outgoing zip, and delivering `closing/readme.md`
   loose. Remove any
-  text saying that archiving means moving. In an external project
-  kept in a repository, add the template's bullet asking for every
-  change to be committed and pushed. Keep any project-specific
+  text saying that archiving means moving. In an external project,
+  add the template's bullet making sure the session's work has left
+  the session (committed and pushed, in a repository; from a
+  read-only source, the files *Project setup* names delivered with
+  the state zip), and make sure *Project setup* says how the work
+  leaves. Keep any project-specific
   closing steps the setup already had.
 
 If the setup carries a hand-adopted *Session startup* section or

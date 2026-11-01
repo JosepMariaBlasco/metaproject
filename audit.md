@@ -71,7 +71,9 @@ audit proceeds.
   established above? If the project is on an older version,
   report it as a deviation and mention that `upgrade.md` is the
   protocol to bring it current.
-- Does it have the introductory paragraph (two-zip description)?
+- Does it have the introductory paragraph (the state zip and the
+  project: two zips in standalone; in external, the state zip and a
+  source elsewhere)?
 - Does it have the canonical paths table (state + project)?
 - Does it have the **Inbox files** section, covering the
   conditional startup reads? At v4 this section generalises the
@@ -105,8 +107,12 @@ audit proceeds.
   one, and delivering `closing/readme.md` loose? Does it
   say that a session closes only when the user asks, and that a
   pause is not a close?
-  In an external project kept in a repository, does it ask for
-  every change to be committed and pushed at close?
+  In an external project, does it make sure at close that the
+  session's work on the project has left the session — every change
+  committed and pushed, in a repository; the files *Project setup*
+  names delivered with the state zip, from a read-only source such as
+  a download, under names that cannot be taken for a state zip or an
+  interim zip? Does *Project setup* say how the work leaves?
   A protocol that still says "archiving means moving" is on an older
   version.
 - Are the paths mentioned absolute and correct?

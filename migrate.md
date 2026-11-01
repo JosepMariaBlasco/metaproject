@@ -13,7 +13,7 @@ The standard separates two spaces with fixed absolute paths:
 | Space | Path | Contents |
 |---|---|---|
 | **State** | `/home/claude/state/` | Continuity infrastructure: handoffs, conventions, skills, project map, to-dos. Travels in a zip that the user uploads at the start of each session. |
-| **Project** | `/home/claude/project/` | The project's own material — whatever the project is made of. Arrives as a zip too: either shipped alongside state (standalone) or built from a source hosted elsewhere and retrieved when the session needs it (external). |
+| **Project** | `/home/claude/project/` | The project's own material — whatever the project is made of. Either a zip shipped alongside state (standalone), or kept at a source hosted elsewhere — a repository to clone, a zip to download — and obtained when the session needs it (external). |
 
 This separation is key for two reasons:
 
@@ -113,12 +113,14 @@ Also identify the **project hosting**:
 - **Standalone** — the project zip is shipped together with state
   and produced at session close. At session close, two zips must
   be packaged, and the startup file deploys both.
-- **External** — the project zip is built from a source hosted
-  elsewhere (a repository, a server, or similar) rather than
-  shipped with state. The startup file deploys state; setup
-  documents how to obtain the project zip and unzip it at the
-  canonical path. At session close, only the state zip is
-  repackaged.
+- **External** — the project lives at a source hosted elsewhere
+  (a repository, a zip downloaded from a server, or similar)
+  rather than being shipped with state. The startup file deploys
+  state; setup documents how to obtain the project at the
+  canonical path, and how the session's work leaves: pushed back
+  to the source, or, if the source is read-only, delivered as
+  files (contribution zips, say). At session close, only the state
+  zip is repackaged (with those files, if any).
 
 Establish the **project slug**: a short prefix (lowercase, no
 spaces) that will be used in zip filenames (e.g.

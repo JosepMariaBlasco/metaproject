@@ -2,22 +2,25 @@
 
 *Metaproject standard: v5.*
 
-This project works with two independent zips. The **state zip**
-contains cross-session continuity: handoffs, conventions, pending
-tasks, project map and reference skills. You receive it at the
-start of every session. The **project zip** contains the project's
-own material — whatever the project is made of. Unlike in a
-standalone project, the project zip is built from a source hosted
-elsewhere (a repository, a server, or similar) rather than shipped
-with state. See the project setup section below for how to obtain
-it.
+The **state zip** contains cross-session continuity: handoffs,
+conventions, pending tasks, project map and reference skills. You
+receive it at the start of every session. The **project** is the
+project's own material — whatever the project is made of. Unlike in
+a standalone project, it is not shipped with state: it lives at a
+source hosted elsewhere (a repository to clone, a zip to download
+from a server, or similar), and is obtained only when the session
+needs it. The source may take the session's work back (a repository
+you push to), or be read-only (a download), and then the work
+leaves in some other way, such as contribution zips delivered to
+the user. The project setup section below says how to obtain the
+project and how the work leaves.
 
 ## Canonical paths
 
 | What | Fixed path |
 |---|---|
 | State zip | → `/home/claude/state/` |
-| Project zip | → `/home/claude/project/` |
+| Project | → `/home/claude/project/` |
 
 ## Session startup — reinjection-proof
 
@@ -148,8 +151,11 @@ clear goal from the start.
 ## Project setup
 
 *Pending configuration. Document here the operations the project may
-need during a session: obtaining the project zip (download, build from
-repo, etc.), running tests, building outputs, or whatever applies.
+need during a session: obtaining the project (clone a repository,
+download a zip, etc.), how the session's work leaves (pushed to the
+repository; or, from a read-only source, the files to deliver and
+their names, as *At the end of each session* says), running tests,
+building outputs, or whatever applies.
 Structure this as independent blocks, each with its own prerequisites
 if any, executed only when the session requires them. A session that
 only touches state does not need to run any of these; one that needs
@@ -175,8 +181,11 @@ of each session*).
 2. Package the state zip, complete, as
    `{{PROJECT_SLUG}}-state-YYYYMMDD-vM-interim.zip`, after removing
    any earlier interim zip from the output directory. Work on the
-   project itself is saved to its external source as usual (for a
-   repository: committed and pushed).
+   project itself leaves as *Project setup* says: for a repository,
+   committed and pushed; from a read-only source, the files it names
+   packaged and delivered together with the interim zip, under the
+   names they will have at the close, so that the close replaces
+   them.
 3. Deliver it to the user (how to deliver, and where to package,
    as *At the end of each session* says).
 
@@ -195,9 +204,15 @@ intermediate packaging) and wait for the answer.
 
 * Update `/home/claude/state/agents.md` if the project's structure has changed.
 
-* If the project lives in a repository, make sure every change is
-  committed and pushed: work left only in this session's clone is
-  lost with the session.
+* Make sure the session's work on the project has left the session,
+  as *Project setup* says: in a repository, every change committed
+  and pushed; from a read-only source, the files it names packaged
+  and delivered together with the state zip. Work left only in this
+  session's copy of the project is lost with the session. Name those
+  files so that nothing takes them for zips of the state: never
+  matching `{{PROJECT_SLUG}}-state-*` or `*-{{PROJECT_SLUG}}-state-*`
+  (the startup and the check below would take them for the state
+  zip), and never ending in `-interim.zip` (the close removes those).
 
 * **Session numbers.** Sessions are numbered with an absolute
   counter: a monotonic number that increments once per session
@@ -292,10 +307,10 @@ intermediate packaging) and wait for the answer.
 
 * **Verify that the outgoing state zip keeps every archived
   handoff** the incoming one had, plus the one just archived and any
-  tombstones written this session. Handoffs have been lost before by
-  erosion between repackagings, not only by a single failure. The
-  incoming state zip is the one deployed at startup (the newest
-  matching upload):
+  tombstones and `-recovered` copies archived this session. Handoffs
+  have been lost before by erosion between repackagings, not only by
+  a single failure. The incoming state zip is the one deployed at
+  startup (the newest matching upload):
 
   ```bash
   IN=$(find -H /mnt/user-data/uploads /mnt/user-data/attachments /root/.claude/uploads \
@@ -307,9 +322,9 @@ intermediate packaging) and wait for the answer.
   ```
 
   The second count must be the first plus one (plus the tombstones
-  written this session). If it is not, stop and tell the user. If
-  there is no incoming state zip (the first close of a project just
-  created or migrated), skip this check.
+  and `-recovered` copies archived this session). If it is not, stop
+  and tell the user. If there is no incoming state zip (the first
+  close of a project just created or migrated), skip this check.
 
 * Deliver the state zip, and deliver `/home/claude/state/closing/readme.md`
   **loose**, as a file of its own outside the zip, so that

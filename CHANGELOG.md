@@ -5,6 +5,38 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
+## v5.8 — 01/11/2026
+
+A maintenance release of standard **v5**, with no new upgrade step,
+from a project's feedback.
+
+**External covers downloaded, read-only sources.** An external
+project's material was always allowed to live "in a repository, a
+server, or similar", but the wording leaned on repositories: the
+external template spoke of "two independent zips" and a project zip,
+the documentation gave only a GitHub repository as an example, and
+the close asked only for changes to be committed and pushed. A
+project whose material is a zip downloaded from a fixed URL, and
+whose work leaves as contribution zips that someone else integrates,
+found no template that fit. Now the external template describes the
+source as a repository to clone or a zip to download, which may be
+read-only; its *Project setup* says how the work leaves; and both the
+close and the intermediate packaging make sure it has left — pushed,
+or, from a read-only source, delivered as the files *Project setup*
+names, together with the state zip, under names that no startup or
+close can take for a state or interim zip. `create` asks how the work
+leaves; `migrate`, `upgrade4-5`, `audit` and `doc/` say the same.
+
+**The outgoing-zip check counts `-recovered` copies.** The closing
+check that the outgoing state zip keeps every archived handoff now
+expects one more for each `-recovered` copy archived in the session,
+as it already did for tombstones.
+
+**If your state is already at v5**, run `audit` and accept the fixes
+you want. An external project whose source is read-only gets the new
+closing bullet and is asked to say in *Project setup* how its work
+leaves; for one kept in a repository the change is wording only.
+
 ## v5.7 — 25/10/2026
 
 A maintenance release of standard **v5**, with no new upgrade step,

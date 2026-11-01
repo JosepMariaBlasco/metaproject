@@ -27,7 +27,8 @@ Claude asks a handful of questions in one go:
 - **Your name** — so the state knows who uploads the zips.
 - **Hosting** — does the project's material travel in a zip too
   (*standalone*), or does it live somewhere else, such as a GitHub
-  repository (*external*)? If you are not sure, choose standalone.
+  repository or a zip you download from a website (*external*)? If
+  you are not sure, choose standalone.
 - **Skill collections** — whether you want to import ready-made
   skills on some subject. You can say no and add them later.
 

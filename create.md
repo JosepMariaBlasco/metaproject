@@ -10,7 +10,7 @@ The standard separates two spaces with fixed absolute paths:
 | Space | Path | Contents |
 |---|---|---|
 | **State** | `/home/claude/state/` | Continuity infrastructure: handoffs, conventions, skills, project map, to-dos. Travels in a zip that the user uploads at the start of each session. |
-| **Project** | `/home/claude/project/` | The project's own material — whatever the project is made of. Arrives as a zip too: either shipped alongside state (standalone) or built from a source hosted elsewhere and retrieved when the session needs it (external). |
+| **Project** | `/home/claude/project/` | The project's own material — whatever the project is made of. Either a zip shipped alongside state (standalone), or kept at a source hosted elsewhere — a repository to clone, a zip to download — and obtained when the session needs it (external). |
 
 Fixing these paths is deliberate. It eliminates ambiguity: no file
 requires interpretation to locate, which saves tokens and avoids
@@ -57,9 +57,12 @@ Ask the user the following (all in a single interaction):
 4. **User name** — how the user is called (used in the state
    files so that Claude knows who uploads the zips).
 5. **Project hosting** — does the project travel in a zip
-   together with state (standalone), or is the project zip built
-   from a source hosted elsewhere such as a repository or server
-   (external)? If external, how is the project zip obtained?
+   together with state (standalone), or does it live at a source
+   hosted elsewhere, such as a repository or a zip on a server
+   (external)? If external, how is the project obtained, and how
+   does the session's work leave: pushed back to the source, or —
+   if the source is read-only, like a download — delivered as files
+   (contribution zips, say)?
 6. **Skill collections** — does the project use skills from an
    external collection (a published set of skills on some subject,
    such as a programming language)? If so, which collection, and
@@ -157,8 +160,9 @@ cd /home/claude && zip -r /mnt/user-data/outputs/{{PROJECT_SLUG}}-project-YYYYMM
 Only state is packaged and delivered here. The project is not shipped
 with state — it lives at its external source and is retrieved during
 the session when (and if) the task requires it. The retrieval
-procedure is documented in `setup.md` under *Project setup*, which
-the template leaves as a placeholder for the user to fill in.
+procedure, and how the session's work leaves, are documented in
+`setup.md` under *Project setup*, which the template leaves as a
+placeholder: fill it in with the answers to step 3.5.
 
 ```bash
 mkdir -p /mnt/user-data/outputs

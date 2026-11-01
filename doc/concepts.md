@@ -12,10 +12,10 @@ what was done, what was decided, what is left, how to work. The
 data. They travel separately because they change for different
 reasons. The state is always a zip you upload. The project is
 either a zip too (**standalone**) or lives somewhere else, such as
-a GitHub repository, and is fetched only when a session needs it
-(**external**). Inside a session, both sit at fixed paths
-(`/home/claude/state/` and `/home/claude/project/`), so Claude never
-has to search for anything.
+a GitHub repository or a zip on a web server, and is fetched only
+when a session needs it (**external**). Inside a session, both sit
+at fixed paths (`/home/claude/state/` and `/home/claude/project/`),
+so Claude never has to search for anything.
 
 Some external projects also hand you, at every close, a dated
 **backup zip** of their source (a `git archive` of the repository,
@@ -28,6 +28,17 @@ from the external template, with the backup added by hand to
 project-specific step. Name the backup so that it cannot be taken
 for a state zip (`slug-backup-YYYYMMDD-vN.zip`, say, never
 `slug-state-…`).
+
+The source of an external project need not take the session's work
+back. A project whose material is a zip downloaded from a fixed URL
+is read-only: the session unpacks it at the canonical path, works on
+it, and its work leaves as files delivered with the state zip
+(contribution zips that someone else integrates, say). It is still
+external, with the external template. Its *Project setup* says how
+to download the material and which files to deliver at a close or an
+intermediate packaging. The closing protocol says how to name them:
+never like a state zip (`slug-state-…`), nor ending in `-interim.zip`,
+which the close removes.
 
 ## What the state contains
 

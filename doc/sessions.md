@@ -57,6 +57,11 @@ proposes it). When you ask, Claude:
    and checks that no archived handoff went missing on the way.
 4. **Hands you** the zips and a fresh copy of `readme.md`.
 
+In an external project, Claude first makes sure the session's work
+on the project has left: pushed to its repository, or, if the source
+is read-only (a download), delivered as the files its `setup.md`
+names, together with the zips.
+
 Save all of them. They are what you upload next time.
 
 ## Long sessions: intermediate packaging
@@ -67,7 +72,9 @@ everything since the last zip with it. So when enough work has piled
 up to hurt, before a long pause, or when you ask about the context,
 Claude proposes an **intermediate packaging**: zips named
 `…-interim.zip` plus a short note, `interim-vN.md`, saying the
-session is still open. Nothing is archived; the session goes on.
+session is still open. Nothing is archived; the session goes on. (In
+an external project whose source is read-only, Claude delivers the
+files that carry the work too, as at a close.)
 
 If the session then dies, start the next one from the interim zips.
 Claude sees the note and knows this is a **rescue**: it continues the

@@ -286,10 +286,10 @@ intermediate packaging) and wait for the answer.
 
 * **Verify that the outgoing state zip keeps every archived
   handoff** the incoming one had, plus the one just archived and any
-  tombstones written this session. Handoffs have been lost before by
-  erosion between repackagings, not only by a single failure. The
-  incoming state zip is the one deployed at startup (the newest
-  matching upload):
+  tombstones and `-recovered` copies archived this session. Handoffs
+  have been lost before by erosion between repackagings, not only by
+  a single failure. The incoming state zip is the one deployed at
+  startup (the newest matching upload):
 
   ```bash
   IN=$(find -H /mnt/user-data/uploads /mnt/user-data/attachments /root/.claude/uploads \
@@ -301,9 +301,9 @@ intermediate packaging) and wait for the answer.
   ```
 
   The second count must be the first plus one (plus the tombstones
-  written this session). If it is not, stop and tell the user. If
-  there is no incoming state zip (the first close of a project just
-  created or migrated), skip this check.
+  and `-recovered` copies archived this session). If it is not, stop
+  and tell the user. If there is no incoming state zip (the first
+  close of a project just created or migrated), skip this check.
 
 * Deliver the zips, and deliver `/home/claude/state/closing/readme.md`
   **loose**, as a file of its own outside the zips, so that
