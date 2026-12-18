@@ -25,7 +25,6 @@ if [ ! -f /home/claude/state/setup.md ]; then
   # Uploads arrive in /mnt/user-data/uploads/ or, in some environments,
   # in /mnt/user-data/attachments/<session>/<hash>-name or
   # /root/.claude/uploads/<session>/<hash>-name: look in all three.
-  # closing-routine.md repeats this list in its check: keep both in step.
   # Newest first, so that a zip left over from an earlier session never wins.
   # -H: an upload folder may be a symbolic link; follow it.
   find_zips() {
@@ -37,10 +36,17 @@ if [ ! -f /home/claude/state/setup.md ]; then
   P=$(find_zips project)
   echo "State zip(s), newest first:";   echo "$S"
   echo "Project zip(s), newest first:"; echo "$P"
-  if [ -n "$S" ]; then
+  # A zip with a branch letter (…-v38b.zip) is the state of ONE branch of
+  # a session, not the merged one: never deployed without confirmation.
+  if echo "$S" | head -1 | grep -Eq -- '-v[0-9]+[a-z](-interim)?\.zip$'; then
+    echo "STOP: the newest state zip is a branch's. Ask the user."
+  elif [ -n "$S" ]; then
     unzip -qo "$(echo "$S" | head -1)" -d /home/claude/
+    # What this session started from: the close, and a merge, need it.
+    echo "$S" | head -1 > /home/claude/base-zips.txt
     if [ -n "$P" ]; then
       unzip -qo "$(echo "$P" | head -1)" -d /home/claude/
+      echo "$P" | head -1 >> /home/claude/base-zips.txt
     fi
   else
     echo "STOP: no state zip found. Ask the user."
@@ -52,8 +58,16 @@ If the guard found no state zip, stop and ask {{USER_NAME}}. If it
 listed more than one zip of a kind, it used the newest: tell
 {{USER_NAME}} which one and confirm it before going on. If it was the
 wrong one, nothing has been edited yet: move `/home/claude/state/`
-aside and decompress the right zip by hand. The same goes for the
+aside, decompress the right zip by hand, and write its path in
+`/home/claude/base-zips.txt`. The same goes for the
 project zip in a standalone project: if it is missing, ask for it.
+
+If it stopped because the newest state zip is a branch's (a letter
+after the number), the zips are probably the wrong ones: a session
+starts from the merged state (`…-v38.zip`). Ask {{USER_NAME}} for it.
+Only if {{USER_NAME}} confirms that this session continues that
+branch (the rescue of its interim packaging, say), decompress it by
+hand, recording its path as above.
 
 Then — always, whether you decompressed now or state was already
 deployed — read, in this order:
@@ -62,7 +76,10 @@ deployed — read, in this order:
    when closing, including the check for **inbox files** (files whose
    mere presence means something is pending), the only imperative
    reads.
-2. `/home/claude/state/handoff.md` — state of the previous session.
+2. `/home/claude/state/handoff.md` — state of the previous session. If
+   it is a **merge index** (a session run in branches), read every
+   branch handoff it lists, in `handoffs/`, right after it: they are
+   part of it.
 3. `/home/claude/state/conventions.md` — project conventions (read
    preventively: they apply to any work).
 4. `/home/claude/state/router.md` — the index of skills and
@@ -76,7 +93,8 @@ for the conversation** in the same reply in which you say where things
 stand, so that {{USER_NAME}} can tell sessions apart in the list of
 chats: `<project> v<number> — <topic>`, for instance `Novel v12 —
 chapter 3`. The number is this session's: the incoming handoff's
-plus one, or, in a rescue, the interrupted session's. If the topic is
+plus one, with its letter in a branch (`v12b`), or, in a rescue, the
+interrupted session's. If the topic is
 not clear yet, propose the title when it is. With a yes, set it, if
 the environment has a tool to rename the conversation; if it has none,
 the proposed title is there to be copied by hand. If the topic changes

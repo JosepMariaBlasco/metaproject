@@ -48,6 +48,15 @@ to bring it in from the template.
 picked the wrong one, say so before doing any work: nothing has been
 edited yet, and it can unpack the right one.
 
+## Claude says the zip belongs to a branch
+
+**Why.** You ran several sessions at once, and the zip you uploaded is
+one branch's (`…-v38b.zip`), not the merged one.
+
+**What to do.** Upload the merged zip, the one without a letter. If
+the branches were never merged, see
+[How a session works](sessions.md).
+
 ## Claude stops at close: a handoff is missing
 
 **Why.** A handoff got lost at some point — a zip that was rebuilt

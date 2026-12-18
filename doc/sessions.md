@@ -91,6 +91,28 @@ Claude sees the note and knows this is a **rescue**: it continues the
 interrupted session's work and closes with that session's number, as
 if nothing had happened.
 
+## Several sessions at once
+
+When one session has to wait (a long computation, an answer) or there
+is simply a lot to do, you can run several sessions at the same time
+from the same zips. They are **branches** of one session: v38a, v38b,
+v38c. To do it:
+
+1. Start each one with the same zips and `readme.md`, and tell it which
+   letter it is and which branch will merge.
+2. Work with each one. They cannot see each other, so give them
+   different things to do; if they share a repository, they keep there
+   a table of who is working on what.
+3. Close the others first. Their zips carry the letter (`…-v38b.zip`)
+   and go to the **merging branch**: upload them there and ask it to
+   merge and close.
+4. The merging branch hands you the plain `…-v38.zip`. That is what
+   starts the next session; if you upload a branch's zip by mistake, the
+   startup stops and asks.
+
+Every branch's handoff is kept as it was written, and the next session
+reads them all.
+
 ## Big outputs as files
 
 Long logs, data dumps and tables fill a conversation very fast —

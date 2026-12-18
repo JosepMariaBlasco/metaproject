@@ -9,8 +9,9 @@ Project created with the Metaproject template.
 - Working language: {{WORK_LANGUAGE}}
 
 State structure generated: `setup.md`, `closing-routine.md`,
-`interim-packaging.md`, `router.md`, `agents.md`, `conventions.md`,
-`todo.md`, `closing/readme.md`, `handoffs/`, `skills/`.
+`interim-packaging.md`, `parallel-branches.md`, `router.md`,
+`agents.md`, `conventions.md`, `todo.md`, `closing/readme.md`,
+`handoffs/`, `skills/`.
 
 ## What's left to do
 

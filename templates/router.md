@@ -45,3 +45,4 @@ a row here. A new skill of the project's own goes in
 | To-do list | `/home/claude/state/todo.md` |
 | Close the session | `/home/claude/state/closing-routine.md` |
 | Make an interim packaging, or rescue a session from one | `/home/claude/state/interim-packaging.md` |
+| Work as a branch of a session, or merge branches | `/home/claude/state/parallel-branches.md` |

@@ -43,6 +43,7 @@ state/
 ├── closing-routine.md  — how to close (read only at the close)
 ├── interim-packaging.md — how to package a session that goes on,
 │                         and how to rescue one
+├── parallel-branches.md — how to run a session in branches
 ├── router.md           — skill router (only points, never explains)
 ├── agents.md           — map of the project's material
 ├── conventions.md      — working language and project conventions
@@ -193,7 +194,8 @@ everything about the project zip: the sentence about it, and every line of
 the guard that handles `$P`).
 
 Generate `closing-routine.md` and `interim-packaging.md` from the
-templates of the same variant (standalone or external) as `setup.md`.
+templates of the same variant (standalone or external) as `setup.md`,
+and `parallel-branches.md` from its single template.
 
 When done (or at the end of each session if the migration spans
 multiple sessions), apply the session closing protocol described

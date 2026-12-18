@@ -34,10 +34,25 @@ work, and confirms it with what proves it. It comes from a request
 that was answered "understood" and never delivered. Messages to people
 are still sent only when you ask.
 
+**Several sessions at once.** A session can be run in branches (v38a,
+v38b…), started from the same zips and merged by one of them. The
+protocol, in the new `parallel-branches.md`, comes from a project that
+has closed some twenty sessions this way: claims, shared chores, the
+three-way merge, and a merge index that the next session reads together
+with every branch's handoff. The startup stops if the newest state zip
+is a branch's.
+
+**A stronger check at close.** The startup now records which zips the
+session started from (`/home/claude/base-zips.txt`), so the close no
+longer takes the newest upload for the incoming state. And the check of
+the outgoing zip compares the archived handoffs one by one, with their
+contents, instead of counting them.
+
 **If your state is already at v5**, it keeps working as it is. Run
 `audit`: it reports the old layout as a single deviation and, if you
 agree, moves the sections, keeping whatever your project had added to
-them; it also offers the title and the new convention.
+them; it also offers the title, the new convention, the
+branches and the new check.
 `write-handoff.md`, which now points to the new document, comes
 through `update`.
 

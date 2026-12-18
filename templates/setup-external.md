@@ -95,6 +95,8 @@ user, and follow `/home/claude/state/interim-packaging.md`
   user asks for the close.
 - `interim-packaging.md` — how to make an interim packaging, and how
   to rescue a session from one. Read it for either.
+- `parallel-branches.md` — how to work in branches, and how to merge
+  them. Read it only for that.
 - `closing/readme.md` — the startup file {{USER_NAME}} hands over
   at the start of each session. See *Session startup* above.
 - `pending-tasks.md` — present only when a previous session left
@@ -124,10 +126,16 @@ is for on-demand reference:
 - `/home/claude/state/handoffs/`
 - `/home/claude/state/closing-routine.md`
 - `/home/claude/state/interim-packaging.md`
+- `/home/claude/state/parallel-branches.md`
 
 Look things up when you need them: the project map when you're
 about to modify the project, the to-do list if the session has no
 clear goal from the start.
+
+One exception: if `handoff.md` is a **merge index** (the previous
+session ran in branches), read every branch handoff it lists, in
+`handoffs/`, right after it. They are part of the incoming handoff,
+and the index does not summarise them.
 
 ## Project setup
 
@@ -152,6 +160,14 @@ losing it would hurt (a milestone, new files, substantial
 decisions), before a long pause, or when the user asks about the
 context, **propose** an interim packaging; the user decides. With a
 yes, read `/home/claude/state/interim-packaging.md` and follow it.
+
+## Parallel branches
+
+The user may run several sessions at the same time from the same zips
+(branches: `v38a`, `v38b`…), and have one of them merge the others. The
+protocol is in `/home/claude/state/parallel-branches.md`: read it when
+the user says this session is a branch, or that it merges branches, and
+when the incoming `handoff.md` is a merge index.
 
 ## At the end of each session
 

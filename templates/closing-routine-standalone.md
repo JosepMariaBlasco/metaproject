@@ -2,7 +2,8 @@
 
 Read this, whole, when the user has asked for the close or confirmed
 it, and only then (see *At the end of each session* in `setup.md`: a
-pause is not a close). Follow the steps in order.
+pause is not a close). Follow the steps in order. If this session is
+a branch, or merges branches, read `parallel-branches.md` too.
 
 * Update `/home/claude/state/agents.md` if the project's structure has changed.
 
@@ -33,14 +34,15 @@ pause is not a close). Follow the steps in order.
            NR > 1 && $1 > p + 1 { gap(p + 1, $1 - 1) }
            { p = $1 }
            END { print (NR ? "highest archived: v" p : "no archived handoff") }'
-  ls -A "$H" | grep -v -E '^handoff-[0-9]{8}-v[1-9][0-9]*(-recovered)?\.md$' \
+  ls -A "$H" | grep -v -E '^handoff-[0-9]{8}-v[1-9][0-9]*([a-z]|-recovered)?\.md$' \
     || echo "nothing else in handoffs/"
   ```
 
   The first part reports every missing number, any number that two
   handoffs share, and the highest archived. A tombstone counts as
   its number; a `-recovered` copy counts only beside its tombstone,
-  so it is not counted twice. Confirm that nothing is missing or
+  so it is not counted twice, and the handoffs of a session run in
+  branches (`vNa`, `vNb`…) only beside their index, `vN`. Confirm that nothing is missing or
   repeated and that the incoming handoff's number vN is exactly the
   highest archived plus one (v1, if there is no archived handoff).
   If you find a gap or any other break in the sequence, **stop**: do
@@ -106,25 +108,34 @@ pause is not a close). Follow the steps in order.
   ```
 
 * **Verify that the outgoing state zip keeps every archived
-  handoff** the incoming one had, plus the one just archived and any
-  tombstones and `-recovered` copies archived this session. Handoffs
-  have been lost before by erosion between repackagings, not only by
-  a single failure. The incoming state zip is the one deployed at
-  startup (the newest matching upload):
+  handoff** the incoming one had, unchanged. Handoffs have been lost
+  before by erosion between repackagings, not only by a single
+  failure. The incoming state zip is the one this session started
+  from, which the startup recorded in `/home/claude/base-zips.txt`,
+  first line (if that file does not exist, write the path there
+  yourself; the newest upload may not be it):
 
   ```bash
-  IN=$(find -H /mnt/user-data/uploads /mnt/user-data/attachments /root/.claude/uploads \
-         \( -name '{{PROJECT_SLUG}}-state-*.zip' -o -name '*-{{PROJECT_SLUG}}-state-*.zip' \) \
-         -printf '%T@ %p\n' 2>/dev/null | sort -rn | head -1 | cut -d' ' -f2-)
-  echo "Incoming: $IN"
-  unzip -l "$IN" | grep -c 'state/handoffs/handoff-'
-  unzip -l /mnt/user-data/outputs/{{PROJECT_SLUG}}-state-YYYYMMDD-vM.zip | grep -c 'state/handoffs/handoff-'
+  IN=$(head -1 /home/claude/base-zips.txt)
+  OUT=/mnt/user-data/outputs/{{PROJECT_SLUG}}-state-YYYYMMDD-vM.zip
+  handoffs() {
+    unzip -v "$1" | awk '$8 ~ /^state\/handoffs\/.*handoff-.*\.md$/ { print $8, $7 }' | LC_ALL=C sort
+  }
+  if [ -f "$IN" ] && [ -f "$OUT" ]; then
+    echo "Incoming: $IN ($(handoffs "$IN" | wc -l) archived handoffs)"
+    echo "Lost or changed:"; LC_ALL=C comm -23 <(handoffs "$IN") <(handoffs "$OUT")
+    echo "New:";             LC_ALL=C comm -13 <(handoffs "$IN") <(handoffs "$OUT")
+  else
+    echo "STOP: incoming or outgoing zip not found"
+  fi
   ```
 
-  The second count must be the first plus one (plus the tombstones
-  and `-recovered` copies archived this session). If it is not, stop
-  and tell the user. If there is no incoming state zip (the first
-  close of a project just created or migrated), skip this check.
+  Nothing may be lost or changed, and the new ones must be exactly the
+  handoff just archived, plus the tombstones and `-recovered` copies
+  archived this session (and, in a merge, one for each branch).
+  Otherwise, stop and tell the user. If there is no incoming state zip
+  (the first close of a project just created or migrated), skip this
+  check.
 
 * Deliver the zips, and deliver `/home/claude/state/closing/readme.md`
   **loose**, as a file of its own outside the zips, so that

@@ -50,6 +50,7 @@ which the close removes.
 | `router.md` | The index of skills and documents, and when to read each. |
 | `closing-routine.md` | How to close a session, step by step. Read only at the close. |
 | `interim-packaging.md` | How to package a session that goes on, and how to rescue one that died. Read only then. |
+| `parallel-branches.md` | How to run several sessions at once and merge them. Read only then. |
 | `todo.md` | What is left to do, by priority. |
 | `agents.md` | A map of the project's material. |
 | `handoffs/` | Every previous handoff — the project's history. |

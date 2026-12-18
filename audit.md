@@ -18,6 +18,7 @@ state/
 ├── setup.md
 ├── closing-routine.md      (read only at the close)
 ├── interim-packaging.md    (read only for an interim packaging)
+├── parallel-branches.md    (read only for a session run in branches)
 ├── router.md
 ├── agents.md
 ├── conventions.md
@@ -91,9 +92,9 @@ audit proceeds.
 - Does it have the **Session startup — reinjection-proof** section
   (v5), pointing to `closing/readme.md`?
 - Does it have the state files section, and does it list
-  `closing-routine.md`, `interim-packaging.md`, `closing/readme.md`
-  and the inbox files (`pending-tasks.md`, `framework-feedback.md`,
-  `interim-vN.md`)?
+  `closing-routine.md`, `interim-packaging.md`,
+  `parallel-branches.md`, `closing/readme.md` and the inbox files
+  (`pending-tasks.md`, `framework-feedback.md`, `interim-vN.md`)?
 - Does it have the what-to-read-on-startup section, and does it
   name four startup reads: setup, handoff, **conventions** and
   **router**? At v4 the router became a startup read; at v5 the
@@ -103,6 +104,9 @@ audit proceeds.
 - Does it have the project setup section?
 - Does it have the **Intermediate packaging** section (v5), saying
   when to propose one and pointing to `interim-packaging.md`?
+- Does it have the **Parallel branches** section (since release 5.9),
+  pointing to `parallel-branches.md`, and, among the startup reads, the
+  exception for a merge index?
 - Does it have the section on the end of each session? Does it say
   that a session closes only when the user asks, and that a pause is
   not a close? Does it say to read `closing-routine.md` before
@@ -120,14 +124,18 @@ startup. Report it as **one** deviation ("layout before 5.9"), not as
 one for each section, and run the checks below on the text where it
 is, in `setup.md`. *Fixing* says how to move it.
 
-### The closing routine and the intermediate packaging
+### The closing routine, the intermediate packaging and the branches
 
 - Does `interim-packaging.md` have the procedure and the rescue from
   an `interim-vN.md`?
+- Does `parallel-branches.md` exist? A project that never runs
+  sessions in parallel may do without it, on purpose.
 - Does `closing-routine.md` include
   the v5 elements: continuity check before archiving, archiving
   **by copy** (not by move), `mkdir -p` of the output directory,
-  the check that the outgoing zip keeps every archived handoff,
+  the check that the outgoing zip keeps every archived handoff
+  (since release 5.9, comparing with the zip recorded in
+  `/home/claude/base-zips.txt`),
   delivering with the environment's file-sending tool when there is
   one, and delivering `closing/readme.md` loose?
   In an external project, does it make sure at close that the
@@ -149,6 +157,8 @@ is, in `setup.md`. *Fixing* says how to move it.
   project, is it free of project-zip lines (a stray
   project zip must not be unpacked over the project)? Does it ask for a
   conversation title to be proposed at the start (since release 5.9)?
+  Does its guard stop at a branch's zip and record what it deployed in
+  `/home/claude/base-zips.txt` (since release 5.9)?
 - Ask the user whether the Claude project instructions still hold
   any startup instruction (unzipping, reading setup). If they do,
   report it: it is the reinjection hazard the startup file exists
@@ -159,7 +169,8 @@ is, in `setup.md`. *Fixing* says how to move it.
 - Does the current `handoff.md` have the expected sections
   (what's been done, what's left)?
 - Do the archived handoffs follow the naming convention
-  (`handoff-YYYYMMDD-vN.md`)?
+  (`handoff-YYYYMMDD-vN.md`, or `…-vNa.md`, `…-vNb.md` for the branches
+  of a session)?
 - Is the sequence continuous? Run the command of the continuity
   check in the closing routine template and report any
   number missing between v1 and the highest, or repeated. A gap is a lost handoff; report it, do not try to fill
@@ -253,7 +264,8 @@ would only fill up with what the upgrade will change anyway.
   outside the state (a repository, a server), otherwise
   `templates/setup-standalone.md`.
 - `closing-routine.md` and `interim-packaging.md` with the templates
-  of the same variant as the setup's. In a state with the layout before
+  of the same variant as the setup's, and `parallel-branches.md` with
+  its template. In a state with the layout before
   5.9, compare the corresponding sections of `setup.md` with them.
 - `closing/readme.md` with `templates/closing/readme.md`. For an
   external project, compare with the template **without its
@@ -274,7 +286,7 @@ differences of several kinds; each difference is one of three:
 
 - **A deviation:** a rule or a step the template has is missing, or
   something contradicts it. Say exactly what (for instance, "the
-  `find` of the closing check has no `-H`").
+  `find` of the startup guard has no `-H`").
 - **Wording only:** a sentence that says the same as the template's
   sentence, in other words. In a translated file, only a sentence
   that is not a translation of the template's current one — reworded,
@@ -337,7 +349,8 @@ the report. For each:
 3. A fix brings in the current wording of the template the
    comparison used (`templates/setup-*.md`,
    `templates/closing-routine-*.md`, `templates/interim-packaging-*.md`,
-   `templates/closing/readme.md`, `templates/conventions.md`), in
+   `templates/parallel-branches.md`, `templates/closing/readme.md`,
+   `templates/conventions.md`), in
    the language of the file being fixed, with the user's name and
    the project's slug. Change only what the deviation names — add
    the missing rule or step, replace the sentence that contradicts
@@ -378,6 +391,10 @@ Some deviations are not fixed by editing the state here:
   `write-handoff.md`. If the state already moved these sections on its
   own, under these names or others, keep what it has and fix only what
   differs.
+- **A startup file that records no base.** When the fix brings in the
+  new guard, also write the path of the state zip this session started
+  from in `/home/claude/base-zips.txt`, which the new closing check
+  reads.
 - **A skill that differs from its upstream.** A core skill or an
   imported skill that is not the same as its upstream: the fix is
   `update.md`, which compares them

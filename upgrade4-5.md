@@ -84,7 +84,8 @@ vN's number.
 Since release 5.9 the closing protocol and the procedure of the
 intermediate packaging live in documents of their own,
 `closing-routine.md` and `interim-packaging.md`, read only when they
-are needed; `setup.md` says when.
+are needed; `setup.md` says when. The same release adds
+`parallel-branches.md`, for sessions run in parallel and then merged.
 
 ### 6. Starting conventions
 
@@ -118,7 +119,8 @@ written standalone-style; a project kept in a repository that
 also delivers a backup zip of it at every close is external too,
 with the backup kept as a project-specific step, as
 `doc/concepts.md` explains), the `closing-routine-*.md` and
-`interim-packaging-*.md` of the same variant, `templates/conventions.md`
+`interim-packaging-*.md` of the same variant,
+`templates/parallel-branches.md`, `templates/conventions.md`
 and `templates/router.md`. Write in the project's working language
 if it is not English, keeping the substance.
 
@@ -141,15 +143,19 @@ If the file already exists (adopted by hand), bring it in line with
 the template: the guard must search the three upload locations
 (with `find -H`, since an upload folder may itself be a symbolic
 link), use exact name patterns, take the newest zip when there is
-more than one (and say so), and stop when there is none; the
+more than one (and say so), stop when there is none or when the
+newest is a branch's, and record what it deployed in
+`/home/claude/base-zips.txt`; the
 startup reads must be four — setup, handoff, conventions and
 router — followed by the proposal of a conversation title. Replacing
 the hand-adopted file with the template is usually simplest.
 
 Run the `find` of the guard, with the slug substituted, and check
-that it finds this session's zips.
+that it finds this session's zips. Then write the path of the state
+zip this session started from in `/home/claude/base-zips.txt`: the old
+startup did not, and the close needs it.
 
-### 2. Update `setup.md`, and create the two on-demand documents
+### 2. Update `setup.md`, and create the on-demand documents
 
 Copy from the setup template that matches the project's hosting,
 adjusting names and wording to the project:
@@ -159,11 +165,11 @@ adjusting names and wording to the project:
 - **Inbox files**: add the `interim-vN.md` subsection after the
   existing ones.
 - **State files**: add the `closing-routine.md`,
-  `interim-packaging.md`, `closing/readme.md` and `interim-vN.md`
-  entries.
+  `interim-packaging.md`, `parallel-branches.md`, `closing/readme.md`
+  and `interim-vN.md` entries.
 - **What to read on startup**: four startup reads — setup, handoff,
   conventions and router — with the reasons given in the template.
-  `conventions.md` leaves the on-demand list; the two new documents
+  `conventions.md` leaves the on-demand list; the new documents
   join it.
 - **Intermediate packaging**: the whole section, before *At the end
   of each session*, and the procedure, in
@@ -172,6 +178,11 @@ adjusting names and wording to the project:
   and at the first close remove the old interim zips from the output
   directory by hand: the template's cleanup only matches
   `*-interim.zip`.
+- **Parallel branches**: the whole section, and the protocol, in
+  `/home/claude/state/parallel-branches.md`, from its template. If the
+  project already has a protocol of its own for branches, keep in that
+  file what is the project's (where the claims are, which chores are
+  shared).
 - **At the end of each session**: replace the section with the
   template's, which is short (a session closes only when the user
   asks; a pause is not a close; read `closing-routine.md` before
@@ -301,7 +312,8 @@ Change the version marker near the top of `setup.md` from
   startup reads, and the short *Intermediate packaging* and *At the
   end of each session* sections, the latter with the
   close-only-when-asked rule.
-- `closing-routine.md` and `interim-packaging.md` exist, with the
+- `closing-routine.md`, `interim-packaging.md` and
+  `parallel-branches.md` exist, with the
   right slug and the project's own closing steps, if it had any (no
   "archiving means moving" left anywhere).
 - `handoffs/` holds handoffs only (no `readme.md`), unless the user

@@ -84,6 +84,7 @@ state/
 ├── setup.md
 ├── closing-routine.md     — read only at the close
 ├── interim-packaging.md   — read only for an interim packaging
+├── parallel-branches.md   — read only for a session run in branches
 ├── router.md
 ├── agents.md
 ├── conventions.md
@@ -119,6 +120,8 @@ the templates that match the project hosting
 - **External** → the three `-external.md` ones (also for a project
   kept in a repository that also delivers a backup zip of it at every
   close: add the backup by hand, as `doc/concepts.md` explains)
+
+`parallel-branches.md` has a single template, for both.
 
 For `closing/readme.md`, use `templates/closing/readme.md`. For an
 external project, remove from it everything about the project zip
