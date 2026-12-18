@@ -59,8 +59,9 @@ Then — always, whether you decompressed now or state was already
 deployed — read, in this order:
 
 1. `/home/claude/state/setup.md` — how to work, and what to read
-   when closing, including the check for **inbox files** (files whose mere
-   presence means something is pending), the only imperative reads.
+   when closing, including the check for **inbox files** (files whose
+   mere presence means something is pending), the only imperative
+   reads.
 2. `/home/claude/state/handoff.md` — state of the previous session.
 3. `/home/claude/state/conventions.md` — project conventions (read
    preventively: they apply to any work).
@@ -69,6 +70,18 @@ deployed — read, in this order:
 
 The rest of state (`agents.md`, `todo.md`, `skills/`, `handoffs/`,
 etc.) is for on-demand reference; `setup.md` explains when.
+
+Once you have read them, and only once per session, **propose a title
+for the conversation** in the same reply in which you say where things
+stand, so that {{USER_NAME}} can tell sessions apart in the list of
+chats: `<project> v<number> — <topic>`, for instance `Novel v12 —
+chapter 3`. The number is this session's: the incoming handoff's
+plus one, or, in a rescue, the interrupted session's. If the topic is
+not clear yet, propose the title when it is. With a yes, set it, if
+the environment has a tool to rename the conversation; if it has none,
+the proposed title is there to be copied by hand. If the topic changes
+later, you may propose another. Do not hold up the work for the
+answer.
 
 If an edit of yours "reverts" to an old version mid-session, do NOT
 assume {{USER_NAME}} uploaded state again: it is the reinjection bug.

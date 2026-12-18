@@ -88,8 +88,9 @@ are needed; `setup.md` says when.
 
 ### 6. Starting conventions
 
-`templates/conventions.md` now ships three standard conventions:
-numeric dumps always as files, intermediate packaging, and git
+`templates/conventions.md` now ships four standard conventions:
+numeric dumps always as files, intermediate packaging, deliveries to
+others first (since release 5.9), and git
 attribution without links to sessions.
 
 ### 7. Domain skills leave the framework
@@ -142,8 +143,8 @@ the template: the guard must search the three upload locations
 link), use exact name patterns, take the newest zip when there is
 more than one (and say so), and stop when there is none; the
 startup reads must be four — setup, handoff, conventions and
-router. Replacing the hand-adopted file with the
-template is usually simplest.
+router — followed by the proposal of a conversation title. Replacing
+the hand-adopted file with the template is usually simplest.
 
 Run the `find` of the guard, with the slug substituted, and check
 that it finds this session's zips.
@@ -207,7 +208,7 @@ the highest handoff. `handoffs/` holds handoffs only.
 
 ### 4. Update `conventions.md`
 
-Add the three standard conventions from `templates/conventions.md`
+Add the four standard conventions from `templates/conventions.md`
 (section *Standard conventions*) that the project does not already
 have. Drop the git one if the project has no repository. If the
 conventions carry a procedure of their own for intermediate

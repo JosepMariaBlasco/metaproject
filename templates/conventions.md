@@ -20,6 +20,17 @@ project has no repository.*
 - **Intermediate packaging in long sessions.** Claude proposes it,
   {{USER_NAME}} decides. When, in `setup.md`
   (*Intermediate packaging*); how, in `interim-packaging.md`.
+- **Deliveries to others come first.** {{USER_NAME}} speaks freely;
+  recognising a request is the job of the Claude that listens. When
+  something {{USER_NAME}} says contains a thing another party must
+  receive (an entry in another project's inbox, a file others will
+  read, a reply for a person), however it is phrased ("tell the
+  others", "they should know this"), do it **first** in the turn,
+  before your own work, and confirm it with what proves it: the commit,
+  the file, the text. "Understood" is never the acknowledgement of a
+  delivery. If you cannot tell whether a remark was such a request, ask
+  in one line. A message to a person is drafted and shown; it is sent
+  only if {{USER_NAME}} asked for it to be sent.
 - **Git attribution (commits and pull requests).** The
   `Co-Authored-By: Claude …` line, yes. A `Claude-Session:` line
   with a link to the session, or any other link to a session,

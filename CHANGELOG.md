@@ -7,7 +7,7 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 
 ## Unreleased
 
-From a project's feedback.
+From the feedback of several projects.
 
 **A shorter startup.** Every session reads `setup.md` and the router
 at startup, and more than half of `setup.md` was needed only at
@@ -22,10 +22,23 @@ and the router no longer explains itself: how to fill it in is in
 `create`, and what it is, in `doc/concepts.md`. The setup templates go
 from about 16 KB to 8, and the router from 3 to 1.6.
 
+**A title for each conversation.** Sessions start alike, so the titles
+the app gives them read alike too. The startup file now has Claude
+propose one, `<project> v<number> — <topic>`, and set it if you agree
+and the environment allows it.
+
+**Deliveries to others come first.** A new standard convention: when
+something you say is for another party (another project, a person),
+Claude recognises it however it is phrased, does it before its own
+work, and confirms it with what proves it. It comes from a request
+that was answered "understood" and never delivered. Messages to people
+are still sent only when you ask.
+
 **If your state is already at v5**, it keeps working as it is. Run
 `audit`: it reports the old layout as a single deviation and, if you
 agree, moves the sections, keeping whatever your project had added to
-them. `write-handoff.md`, which now points to the new document, comes
+them; it also offers the title and the new convention.
+`write-handoff.md`, which now points to the new document, comes
 through `update`.
 
 ## v5.8 — 01/11/2026

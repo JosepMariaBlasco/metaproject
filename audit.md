@@ -147,7 +147,8 @@ is, in `setup.md`. *Fixing* says how to move it.
   be a symbolic link)? Does its list of startup reads match the
   *What to read on startup* section of `setup.md`? In an external
   project, is it free of project-zip lines (a stray
-  project zip must not be unpacked over the project)?
+  project zip must not be unpacked over the project)? Does it ask for a
+  conversation title to be proposed at the start (since release 5.9)?
 - Ask the user whether the Claude project instructions still hold
   any startup instruction (unzipping, reading setup). If they do,
   report it: it is the reinjection hazard the startup file exists
@@ -226,7 +227,8 @@ compared.
 
 - Does it define the working language?
 - Does it carry the standard conventions (v5): numeric dumps as
-  files, intermediate packaging, and — if the project has a
+  files, intermediate packaging, deliveries to others first (since
+  release 5.9), and — if the project has a
   repository — git attribution without session links? Report
   missing ones for visibility; the project may have dropped one on
   purpose.

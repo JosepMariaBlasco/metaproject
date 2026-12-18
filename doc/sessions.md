@@ -33,6 +33,10 @@ standalone) together with `readme.md`. Claude follows the readme:
    interim note — and tell you about any of them.
 
 Then Claude tells you where things stand, and you decide what to do.
+It also proposes a title for the conversation, such as `Novel v12 —
+chapter 3`, so that you can tell your sessions apart in the list of
+chats. If you agree, Claude sets it where the app lets it; otherwise
+you can copy it.
 
 ## Work
 
@@ -40,6 +44,11 @@ You work as you normally would. Claude looks things up in the state
 when it needs them, following the router. If something comes up that
 belongs to the framework rather than the project, Claude may propose
 noting it in `framework-feedback.md`; it never does so on its own.
+
+You do not need to phrase things in any special way. If something you
+say in passing is for someone else — a note for another project, a
+reply to a person — Claude should notice, do that first, and show you
+the result. A message to a person is only sent if you ask for it.
 
 ## Close
 
