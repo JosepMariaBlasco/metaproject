@@ -33,16 +33,26 @@ it never goes into this repository.
 
 ## Repeated claims
 
+The templates that come in two variants (`setup`, `closing-routine`,
+`interim-packaging`, each `-standalone` and `-external`) change
+together: a rule common to both goes into both.
+
+What every session reads at startup (`setup.md`, `conventions.md`,
+`router.md`, `closing/readme.md`) is kept short: a rule needed only at
+certain moments goes in a document read then, and `setup.md` says when.
+
 | Rule | Canonical source | Also stated in |
 |---|---|---|
 | Current standard version | the `upgradeN-M.md` files | `templates/setup-*.md` (marker), `audit.md`, `upgrade.md`, `doc/concepts.md` (example marker) |
-| Startup: guarded unzip, upload folders (`find -H`), newest zip | `templates/closing/readme.md` | `templates/setup-*.md` (*Session startup*, and the upload folders again in the `find` of the closing check), `upgrade4-5.md`, `audit.md`, `README.md`, `doc/quickstart.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
+| Startup: guarded unzip, upload folders (`find -H`), newest zip | `templates/closing/readme.md` | `templates/setup-*.md` (*Session startup*), `templates/closing-routine-*.md` (the upload folders again, in the `find` of its check), `upgrade4-5.md`, `audit.md`, `README.md`, `doc/quickstart.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
 | The four startup reads | `templates/setup-*.md` (*What to read on startup*) | `templates/closing/readme.md`, `audit.md`, `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md` |
 | Nothing about startup in the project instructions; the harmless line | `create.md` (step 5) | `templates/setup-*.md`, `migrate.md` (phase 6), `upgrade4-5.md`, `audit.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
-| Inbox files (`pending-tasks`, `framework-feedback`, `interim-vN`) | `templates/setup-*.md` (*Inbox files*) | `audit.md`, `upgrade.md`, `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
-| Closing: only when the user asks; numbering; continuity check (and its command); tombstones; archive by copy; packaging, and delivering with the environment's file-sending tool when there is one; handoffs kept in the zip; readme loose; the work leaves the session (external: committed and pushed, or, from a read-only source, delivered as files) | `templates/setup-*.md` (*At the end of each session*) | `skills/core/write-handoff.md` (pointer), `audit.md`, `create.md`, `README.md`, `migrate.md` (phase 5), `upgrade.md` (step 7), `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
-| Intermediate packaging | `templates/setup-*.md` (*Intermediate packaging*) | `templates/conventions.md`, `upgrade4-5.md`, `audit.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
-| Zip names (`slug-state-YYYYMMDD-vN.zip`, `…-interim.zip`; files delivered from a read-only source named unlike them) | `templates/setup-*.md` | `templates/closing/readme.md` (patterns), `create.md`, `migrate.md`, `audit.md`, `doc/concepts.md`, `doc/quickstart.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
+| Inbox files (`pending-tasks`, `framework-feedback`, `interim-vN`) | `templates/setup-*.md` (*Inbox files*) | `templates/interim-packaging-*.md` (*Rescue*), `audit.md`, `upgrade.md`, `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
+| Closing only when the user asks; a pause is not a close; read the routine before closing | `templates/setup-*.md` (*At the end of each session*) | `templates/closing-routine-*.md` (opening), `audit.md`, `upgrade4-5.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
+| The closing routine: numbering; continuity check (and its command); tombstones; archive by copy; packaging, and delivering with the environment's file-sending tool when there is one; handoffs kept in the zip; readme loose; the work leaves the session (external: committed and pushed, or, from a read-only source, delivered as files) | `templates/closing-routine-*.md` | `skills/core/write-handoff.md` (pointer), `audit.md`, `create.md`, `README.md`, `migrate.md` (phase 5), `upgrade.md` (step 7), `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
+| Intermediate packaging: when to propose it | `templates/setup-*.md` (*Intermediate packaging*) | `templates/conventions.md`, `audit.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
+| Intermediate packaging: the procedure, and the rescue | `templates/interim-packaging-*.md` | `templates/conventions.md`, `upgrade4-5.md`, `audit.md`, `doc/sessions.md`, `doc/quickstart.md`, `doc/troubleshooting.md` |
+| Zip names (`slug-state-YYYYMMDD-vN.zip`, `…-interim.zip`; files delivered from a read-only source named unlike them) | `templates/closing-routine-*.md`, `templates/interim-packaging-*.md` | `templates/closing/readme.md` (patterns), `create.md`, `migrate.md`, `audit.md`, `doc/concepts.md`, `doc/quickstart.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
 | State structure (which files, which are inbox files; `handoffs/` holds handoffs only) | `templates/setup-*.md` (*State files*) | `create.md`, `migrate.md`, `audit.md`, `update.md`, `upgrade4-5.md`, `templates/README.md`, `templates/handoff.md`, `doc/concepts.md` |
 | Skill layers (core, imported with **Source**, personal) | `update.md` | `templates/router.md`, `create.md`, `migrate.md`, `audit.md`, `upgrade4-5.md`, `skills/README.md`, `doc/concepts.md`, `doc/skill-collections.md`, `doc/operations.md` |
 | Files distributed as copies (`skills/core/` only) | `update.md` | `create.md`, `migrate.md`, `audit.md`, `upgrade.md`, `upgrade4-5.md`, `skills/README.md`, `doc/operations.md` |

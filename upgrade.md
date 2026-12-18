@@ -131,7 +131,7 @@ with the user's approval, what it finds.
 7. **Close the session** with the usual protocol: archive the
    current handoff, write a new one describing the upgrade (and
    the deferred update if applicable), and package, all as the
-   closing protocol in `setup.md` says.
+   closing protocol in `closing-routine.md` says.
 
 ## Principles
 

@@ -82,6 +82,8 @@ Create the following structure in `/home/claude/state/`:
 state/
 ├── handoff.md
 ├── setup.md
+├── closing-routine.md     — read only at the close
+├── interim-packaging.md   — read only for an interim packaging
 ├── router.md
 ├── agents.md
 ├── conventions.md
@@ -107,11 +109,14 @@ substituting the variables:
 | `{{WORK_LANGUAGE}}` | Working language (step 1) |
 | `{{DATE}}` | Current date in DD/MM/YYYY format |
 
-For `setup.md`, use the template that matches the project hosting
+For `setup.md`, `closing-routine.md` and `interim-packaging.md`, use
+the templates that match the project hosting
 (step 3.5):
 
-- **Standalone** → `templates/setup-standalone.md`
-- **External** → `templates/setup-external.md` (also for a project
+- **Standalone** → `templates/setup-standalone.md`,
+  `templates/closing-routine-standalone.md`,
+  `templates/interim-packaging-standalone.md`
+- **External** → the three `-external.md` ones (also for a project
   kept in a repository that also delivers a backup zip of it at every
   close: add the backup by hand, as `doc/concepts.md` explains)
 
@@ -131,13 +136,20 @@ download it), place them at the root of `skills/`, and add a row
 for each to the *Imported* section of the router, with the
 collection's URL in the **Source** column.
 
+For `router.md`, keep the *Core* rows as they are: they apply to every
+project. *Imported* lists only the imported skills the project uses,
+each with its **Source**; *Personal*, every skill in
+`skills/personal/`, except one left inactive on purpose. Replace the
+example rows with real ones, or remove them if there are none. Paths
+are absolute, and the router never explains: it only points.
+
 For a standalone project, also create `/home/claude/project/`, with
 whatever project material step 2 assigned to it, or empty: it is
 packaged as the project zip in step 5.
 
 ## Step 5 — Package and deliver
 
-As the setup template says for every close: if the environment
+As the closing routine says for every close: if the environment
 gives you a tool for sending files to the user, deliver every file
 with it; package in `/mnt/user-data/outputs`, or, only if it cannot
 be written, in another writable directory (the session's scratchpad,
@@ -206,4 +218,4 @@ to adjust anything before closing.
 This first session is session `v1`. The `handoff.md` generated
 from the template is its handoff: it is archived at the end of the
 *next* session, under its own number, following the closing
-protocol in the `setup.md` you just generated.
+routine you just generated.

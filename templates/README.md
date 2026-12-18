@@ -8,6 +8,8 @@ layout mirrors the state's.
 | Template | Becomes, in the state |
 |---|---|
 | `setup-standalone.md`, `setup-external.md` | `setup.md` — one or the other, depending on where the project lives. Both carry the version marker of the standard. |
+| `closing-routine-standalone.md`, `closing-routine-external.md` | `closing-routine.md` — how to close a session; the same variant as the setup. |
+| `interim-packaging-standalone.md`, `interim-packaging-external.md` | `interim-packaging.md` — how to make an interim packaging and to rescue a session from one; the same variant as the setup. |
 | `closing/readme.md` | `closing/readme.md` — the startup file uploaded loose at each session. |
 | `handoff.md` | `handoff.md` — the first handoff, of session v1. |
 | `conventions.md` | `conventions.md`, with the standard starting conventions. |

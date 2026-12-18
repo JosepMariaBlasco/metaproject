@@ -69,7 +69,8 @@ the practice: a session closes only when the user asks, and a pause
 is not a close. And the project's `handoffs/readme.md`, which
 restated the same mechanics and had never been refreshed after
 `create`, is removed, with the user's agreement: since release 5.7 the standard has no such
-file, and `setup.md` is the only place the mechanics are written.
+file, and the closing protocol is the only place the mechanics are
+written.
 
 ### 5. Intermediate packaging, and the interim inbox file
 
@@ -79,6 +80,11 @@ and decided by the user, with an `interim-vN.md` note. The note
 joins the v4 family of inbox files: if a session starts from an
 interim packaging, it is the rescue of session vN and closes with
 vN's number.
+
+Since release 5.9 the closing protocol and the procedure of the
+intermediate packaging live in documents of their own,
+`closing-routine.md` and `interim-packaging.md`, read only when they
+are needed; `setup.md` says when.
 
 ### 6. Starting conventions
 
@@ -110,7 +116,8 @@ never shipped a project zip is external, even if its setup was
 written standalone-style; a project kept in a repository that
 also delivers a backup zip of it at every close is external too,
 with the backup kept as a project-specific step, as
-`doc/concepts.md` explains), `templates/conventions.md`
+`doc/concepts.md` explains), the `closing-routine-*.md` and
+`interim-packaging-*.md` of the same variant, `templates/conventions.md`
 and `templates/router.md`. Write in the project's working language
 if it is not English, keeping the substance.
 
@@ -141,7 +148,7 @@ template is usually simplest.
 Run the `find` of the guard, with the slug substituted, and check
 that it finds this session's zips.
 
-### 2. Update `setup.md`
+### 2. Update `setup.md`, and create the two on-demand documents
 
 Copy from the setup template that matches the project's hosting,
 adjusting names and wording to the project:
@@ -150,32 +157,37 @@ adjusting names and wording to the project:
   after *Canonical paths*.
 - **Inbox files**: add the `interim-vN.md` subsection after the
   existing ones.
-- **State files**: add the `closing/readme.md` and `interim-vN.md`
+- **State files**: add the `closing-routine.md`,
+  `interim-packaging.md`, `closing/readme.md` and `interim-vN.md`
   entries.
 - **What to read on startup**: four startup reads — setup, handoff,
   conventions and router — with the reasons given in the template.
-  `conventions.md` leaves the on-demand list.
+  `conventions.md` leaves the on-demand list; the two new documents
+  join it.
 - **Intermediate packaging**: the whole section, before *At the end
-  of each session*. If the project already made interim zips under
+  of each session*, and the procedure, in
+  `/home/claude/state/interim-packaging.md`, from its template. If the project already made interim zips under
   another name (a translation of `-interim`, say), adopt `-interim`,
   and at the first close remove the old interim zips from the output
   directory by hand: the template's cleanup only matches
   `*-interim.zip`.
-- **At the end of each session**: add the template's opening
-  paragraph (a session closes only when the user asks; a pause is
-  not a close), and replace the handoff and packaging bullets with
-  the template's — the absolute counter, the continuity check,
+- **At the end of each session**: replace the section with the
+  template's, which is short (a session closes only when the user
+  asks; a pause is not a close; read `closing-routine.md` before
+  closing). The steps go to `/home/claude/state/closing-routine.md`,
+  created from its template, which replaces the handoff and packaging
+  bullets the setup had — the absolute counter, the continuity check,
   archiving by copy, the `mkdir -p`, delivering with the
   environment's file-sending tool when there is one, the check of
   handoffs in the outgoing zip, and delivering `closing/readme.md`
   loose. Remove any
   text saying that archiving means moving. In an external project,
-  add the template's bullet making sure the session's work has left
+  the template's routine also makes sure the session's work has left
   the session (committed and pushed, in a repository; from a
   read-only source, the files *Project setup* names delivered with
   the state zip), and make sure *Project setup* says how the work
-  leaves. Keep any project-specific
-  closing steps the setup already had.
+  leaves. Move any project-specific
+  closing steps the setup already had to `closing-routine.md`.
 
 If the setup carries a hand-adopted *Session startup* section or
 closing rules, replace them with the template's wording rather than
@@ -188,7 +200,7 @@ user removing it, and remove it when the user agrees. It was a copy
 of the handoff mechanics made when the project was created; nothing
 refreshed it, so depending on its age it may say that archiving
 means moving, or describe a per-day counter, against the closing
-protocol just written into `setup.md`. Since release 5.7 the
+protocol just written into `closing-routine.md`. Since release 5.7 the
 standard has no such file: its name clashed with the startup file,
 and it sorted after the handoffs, so a listing's last line was not
 the highest handoff. `handoffs/` holds handoffs only.
@@ -199,8 +211,8 @@ Add the three standard conventions from `templates/conventions.md`
 (section *Standard conventions*) that the project does not already
 have. Drop the git one if the project has no repository. If the
 conventions carry a procedure of their own for intermediate
-packaging, move it into `setup.md` (the template's *Intermediate
-packaging* replaces it) and leave the convention as a pointer. If the
+packaging, `interim-packaging.md` replaces it: move there whatever is
+the project's own, and leave the convention as a pointer. If the
 project has a repository, the git attribution rule also goes into
 its `CLAUDE.md`.
 
@@ -285,8 +297,11 @@ Change the version marker near the top of `setup.md` from
   `setup.md`.
 - `setup.md` has the *Session startup* section, the
   `interim-vN.md` inbox file, the new *State files* entries, four
-  startup reads, the *Intermediate packaging* section, and the v5
-  closing protocol, opening with the close-only-when-asked rule (no
+  startup reads, and the short *Intermediate packaging* and *At the
+  end of each session* sections, the latter with the
+  close-only-when-asked rule.
+- `closing-routine.md` and `interim-packaging.md` exist, with the
+  right slug and the project's own closing steps, if it had any (no
   "archiving means moving" left anywhere).
 - `handoffs/` holds handoffs only (no `readme.md`), unless the user
   chose to keep it.
@@ -301,7 +316,7 @@ Change the version marker near the top of `setup.md` from
 The v5 closing protocol stops at any gap in the handoff sequence.
 States that lost handoffs before v5 will hit it at the close of this
 very session. Run the continuity check now (the command in the
-closing protocol just written into `setup.md`), show the user any gap,
+closing protocol just written into `closing-routine.md`), show the user any gap,
 and, for each one the user confirms as lost for good, write the
 tombstone described in the closing protocol. Then the close can go
 ahead.

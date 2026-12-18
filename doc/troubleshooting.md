@@ -35,10 +35,10 @@ and some environments (some Claude Code sessions) never show you
 what is in that folder.
 
 **What to do.** Ask Claude to send them to you with its tool for
-sending files. On v5, the closing protocol in `setup.md` says to do
-so whenever there is such a tool (since v5.5). If your `setup.md`
-lacks that paragraph, [`audit`](operations.md) reports it and offers
-to bring it in from the setup template.
+sending files. On v5, the closing routine (`closing-routine.md`; before
+release 5.9, a section of `setup.md`) says to do so whenever there is
+such a tool (since v5.5). If yours lacks that paragraph, [`audit`](operations.md) reports it and offers
+to bring it in from the template.
 
 ## Claude found more than one state zip
 
@@ -78,8 +78,8 @@ outputs as files rather than pasting them (see
 ## Claude closed when I only wanted a break
 
 **Why.** It should not happen: closing is your decision, and a pause
-is not a close. The closing protocol in `setup.md` says so in its
-first lines.
+is not a close. `setup.md` says so, in its section on the end of each
+session.
 
 **What to do.** Say so, tell Claude the session is still open, and
 carry on. At the real end, ask Claude to close again, with the same

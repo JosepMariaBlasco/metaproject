@@ -18,8 +18,8 @@ project has no repository.*
   In long sessions, deliver files that change as they change, not
   only at close.
 - **Intermediate packaging in long sessions.** Claude proposes it,
-  {{USER_NAME}} decides. The procedure is in `setup.md`
-  (*Intermediate packaging*).
+  {{USER_NAME}} decides. When, in `setup.md`
+  (*Intermediate packaging*); how, in `interim-packaging.md`.
 - **Git attribution (commits and pull requests).** The
   `Co-Authored-By: Claude …` line, yes. A `Claude-Session:` line
   with a link to the session, or any other link to a session,

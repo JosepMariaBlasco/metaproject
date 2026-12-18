@@ -4,9 +4,9 @@ How the `handoff.md` at the state root is written.
 
 Read this when you are about to write or edit the current
 handoff. The mechanics of archiving (when and how to archive, how
-to name, how to check continuity) are in `setup.md`, under *At the
-end of each session* (or that section's title in the state's
-language, if `setup.md` is translated). This skill is about what
+to name, how to check continuity) are in `closing-routine.md`, at the
+state root (in a state that does not have that file yet, in
+`setup.md`, in the section on the end of each session). This skill is about what
 goes inside the file.
 
 ## Purpose of a handoff

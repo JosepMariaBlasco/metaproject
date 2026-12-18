@@ -24,7 +24,7 @@ repository. They are still external: the session works on the
 repository, and the backup is never unpacked (the startup file of an
 external project has no project-zip lines). Their `setup.md` comes
 from the external template, with the backup added by hand to
-*Intermediate packaging* and *At the end of each session* as a
+`interim-packaging.md` and `closing-routine.md` as a
 project-specific step. Name the backup so that it cannot be taken
 for a state zip (`slug-backup-YYYYMMDD-vN.zip`, say, never
 `slug-state-…`).
@@ -44,10 +44,12 @@ which the close removes.
 
 | File | What it is for |
 |---|---|
-| `setup.md` | How to work in this project and how to close a session. Read first. |
+| `setup.md` | How to work in this project, and what to read when. Read first. |
 | `handoff.md` | The note the previous session left for this one. |
 | `conventions.md` | How things are done here: language, naming, style. |
 | `router.md` | The index of skills and documents, and when to read each. |
+| `closing-routine.md` | How to close a session, step by step. Read only at the close. |
+| `interim-packaging.md` | How to package a session that goes on, and how to rescue one that died. Read only then. |
 | `todo.md` | What is left to do, by priority. |
 | `agents.md` | A map of the project's material. |
 | `handoffs/` | Every previous handoff — the project's history. |
@@ -75,7 +77,10 @@ The **router** is a short table: "if you need to do X, read Y". It
 holds no knowledge itself; it points to where the knowledge is. It
 is read at every startup because it is the map of everything else —
 a session that skipped it could not know which instructions applied
-to the task in front of it.
+to the task in front of it. Because it is read every time, it is kept
+short: it points, and does not explain. Your project's own skills are
+all listed, unless one is inactive on purpose; of the imported ones,
+only those the project uses.
 
 ## Skills
 

@@ -16,6 +16,8 @@ Verifies that all expected files exist:
 state/
 ├── handoff.md
 ├── setup.md
+├── closing-routine.md      (read only at the close)
+├── interim-packaging.md    (read only for an interim packaging)
 ├── router.md
 ├── agents.md
 ├── conventions.md
@@ -89,8 +91,9 @@ audit proceeds.
 - Does it have the **Session startup — reinjection-proof** section
   (v5), pointing to `closing/readme.md`?
 - Does it have the state files section, and does it list
-  `closing/readme.md` and the inbox files (`pending-tasks.md`,
-  `framework-feedback.md`, `interim-vN.md`)?
+  `closing-routine.md`, `interim-packaging.md`, `closing/readme.md`
+  and the inbox files (`pending-tasks.md`, `framework-feedback.md`,
+  `interim-vN.md`)?
 - Does it have the what-to-read-on-startup section, and does it
   name four startup reads: setup, handoff, **conventions** and
   **router**? At v4 the router became a startup read; at v5 the
@@ -98,24 +101,43 @@ audit proceeds.
   on-demand reads is on an older version — report it and point to
   `upgrade.md`.
 - Does it have the project setup section?
-- Does it have the **Intermediate packaging** section (v5)?
-- Does it have the session closing protocol, and does it include
+- Does it have the **Intermediate packaging** section (v5), saying
+  when to propose one and pointing to `interim-packaging.md`?
+- Does it have the section on the end of each session? Does it say
+  that a session closes only when the user asks, and that a pause is
+  not a close? Does it say to read `closing-routine.md` before
+  closing?
+- In an external project, does *Project setup* say how the work
+  leaves?
+- Are the paths mentioned absolute and correct?
+
+**The layout before release 5.9.** Until then, `setup.md` held the
+whole closing protocol and the whole procedure of the intermediate
+packaging, and a long *Session startup* section; the router carried
+explanations of itself. A state with that layout still works, and
+its rules may all be right; it only reads more than it needs at every
+startup. Report it as **one** deviation ("layout before 5.9"), not as
+one for each section, and run the checks below on the text where it
+is, in `setup.md`. *Fixing* says how to move it.
+
+### The closing routine and the intermediate packaging
+
+- Does `interim-packaging.md` have the procedure and the rescue from
+  an `interim-vN.md`?
+- Does `closing-routine.md` include
   the v5 elements: continuity check before archiving, archiving
   **by copy** (not by move), `mkdir -p` of the output directory,
   the check that the outgoing zip keeps every archived handoff,
   delivering with the environment's file-sending tool when there is
-  one, and delivering `closing/readme.md` loose? Does it
-  say that a session closes only when the user asks, and that a
-  pause is not a close?
+  one, and delivering `closing/readme.md` loose?
   In an external project, does it make sure at close that the
   session's work on the project has left the session — every change
   committed and pushed, in a repository; the files *Project setup*
   names delivered with the state zip, from a read-only source such as
   a download, under names that cannot be taken for a state zip or an
-  interim zip? Does *Project setup* say how the work leaves?
+  interim zip?
   A protocol that still says "archiving means moving" is on an older
   version.
-- Are the paths mentioned absolute and correct?
 
 ### Startup file
 
@@ -138,7 +160,7 @@ audit proceeds.
 - Do the archived handoffs follow the naming convention
   (`handoff-YYYYMMDD-vN.md`)?
 - Is the sequence continuous? Run the command of the continuity
-  check in the setup template's closing protocol and report any
+  check in the closing routine template and report any
   number missing between v1 and the highest, or repeated. A gap is a lost handoff; report it, do not try to fill
   it. (A *tombstone* — a `handoff-…-vK.md` titled `# Handoff vK —
   lost` — is a gap the user has already confirmed; it is not a
@@ -146,7 +168,7 @@ audit proceeds.
 - Does `handoffs/` hold anything other than handoffs (and
   tombstones, and `-recovered` copies)? A `handoffs/readme.md` is a
   file the standard dropped in release 5.7: it restated the mechanics
-  of `setup.md` and could drift from them, its name clashed with the
+  of the closing protocol and could drift from them, its name clashed with the
   startup file, and it sorted after the handoffs. Report it (*Fixing*
   offers to remove it). Report anything else there too.
 
@@ -228,6 +250,9 @@ would only fill up with what the upgrade will change anyway.
   `templates/setup-external.md` if the project's material lives
   outside the state (a repository, a server), otherwise
   `templates/setup-standalone.md`.
+- `closing-routine.md` and `interim-packaging.md` with the templates
+  of the same variant as the setup's. In a state with the layout before
+  5.9, compare the corresponding sections of `setup.md` with them.
 - `closing/readme.md` with `templates/closing/readme.md`. For an
   external project, compare with the template **without its
   project-zip lines**, as `create.md` says to remove them: their
@@ -309,6 +334,7 @@ the report. For each:
    by one and show each.
 3. A fix brings in the current wording of the template the
    comparison used (`templates/setup-*.md`,
+   `templates/closing-routine-*.md`, `templates/interim-packaging-*.md`,
    `templates/closing/readme.md`, `templates/conventions.md`), in
    the language of the file being fixed, with the user's name and
    the project's slug. Change only what the deviation names — add
@@ -331,6 +357,25 @@ changes. Aligning is optional: wording left as it is still conforms.
 
 Some deviations are not fixed by editing the state here:
 
+- **The layout before release 5.9.** Ask about the move as a whole.
+  With a yes: create `closing-routine.md` and `interim-packaging.md`
+  from the templates of the project's variant, in the language of
+  `setup.md`; move into them every line of the project's own that the
+  old sections carried (an extra closing step, a backup zip),
+  and show the user which ones; replace the old sections of
+  `setup.md` (*Session startup*, the `interim-vN.md` inbox file,
+  *Intermediate packaging*, *At the end of each session*) with the
+  template's short ones; add the two documents to *State files*, to
+  the on-demand list and to the router's *State documents*; offer to
+  remove the router's explanations of itself (*What is a router*,
+  *How to adapt this router*, the notes in italics); and point
+  whatever else mentions the old sections (`closing/readme.md`, the
+  conventions, personal skills) to the new place. Then check, rule by
+  rule, that nothing the old sections said is missing from the new
+  documents, except what the template dropped. Run `update` for
+  `write-handoff.md`. If the state already moved these sections on its
+  own, under these names or others, keep what it has and fix only what
+  differs.
 - **A skill that differs from its upstream.** A core skill or an
   imported skill that is not the same as its upstream: the fix is
   `update.md`, which compares them
@@ -340,7 +385,7 @@ Some deviations are not fixed by editing the state here:
   conventions that it is kept on purpose.
 - **A gap in the handoff sequence.** Never filled. If the user
   confirms that the handoff is lost for good, write a tombstone, as
-  the closing protocol of the setup template describes (a file
+  the closing routine template describes (a file
   `handoffs/handoff-YYYYMMDD-vK.md`, with today's date, titled
   `# Handoff vK — lost`); otherwise leave the gap as it is.
 - **A rule the template says to copy into the project's

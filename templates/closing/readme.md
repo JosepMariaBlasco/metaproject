@@ -25,7 +25,7 @@ if [ ! -f /home/claude/state/setup.md ]; then
   # Uploads arrive in /mnt/user-data/uploads/ or, in some environments,
   # in /mnt/user-data/attachments/<session>/<hash>-name or
   # /root/.claude/uploads/<session>/<hash>-name: look in all three.
-  # setup.md repeats this list in its closing check: keep both in step.
+  # closing-routine.md repeats this list in its check: keep both in step.
   # Newest first, so that a zip left over from an earlier session never wins.
   # -H: an upload folder may be a symbolic link; follow it.
   find_zips() {
@@ -58,8 +58,8 @@ project zip in a standalone project: if it is missing, ask for it.
 Then — always, whether you decompressed now or state was already
 deployed — read, in this order:
 
-1. `/home/claude/state/setup.md` — how to work and how to close,
-   including the check for **inbox files** (files whose mere
+1. `/home/claude/state/setup.md` — how to work, and what to read
+   when closing, including the check for **inbox files** (files whose mere
    presence means something is pending), the only imperative reads.
 2. `/home/claude/state/handoff.md` — state of the previous session.
 3. `/home/claude/state/conventions.md` — project conventions (read

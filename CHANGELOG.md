@@ -5,6 +5,29 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
+## Unreleased
+
+From a project's feedback.
+
+**A shorter startup.** Every session reads `setup.md` and the router
+at startup, and more than half of `setup.md` was needed only at
+certain moments. The closing protocol and the procedure of the
+intermediate packaging (with the rescue of an interrupted session)
+move, with their rules unchanged, to two documents of their own,
+`closing-routine.md` and `interim-packaging.md`, read only when they
+are needed. `setup.md` keeps when to close, when to propose an
+intermediate packaging, and what to read for each. Its *Session
+startup* section no longer repeats what `closing/readme.md` explains,
+and the router no longer explains itself: how to fill it in is in
+`create`, and what it is, in `doc/concepts.md`. The setup templates go
+from about 16 KB to 8, and the router from 3 to 1.6.
+
+**If your state is already at v5**, it keeps working as it is. Run
+`audit`: it reports the old layout as a single deviation and, if you
+agree, moves the sections, keeping whatever your project had added to
+them. `write-handoff.md`, which now points to the new document, comes
+through `update`.
+
 ## v5.8 — 01/11/2026
 
 A maintenance release of standard **v5**, with no new upgrade step,

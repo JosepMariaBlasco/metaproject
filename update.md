@@ -60,7 +60,7 @@ use is not news for this project.
 **`handoffs/readme.md`.** If the project still has one, propose to
 the user removing it: since release 5.7 it is not part of the
 standard. Remove it only if the user agrees; if not, leave it as it
-is. The handoff mechanics are written in `setup.md` only; the
+is. The handoff mechanics are written in `closing-routine.md` only; the
 copy could drift from them, its name clashed with the startup file,
 and it sorted after the handoffs.
 

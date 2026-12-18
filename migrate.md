@@ -39,7 +39,10 @@ state/
 ├── handoff.md          — what's been done, what's left
 ├── setup.md            — introduction, paths, state files,
 │                         what to read on startup, project
-│                         setup, session closing protocol
+│                         setup, when to close
+├── closing-routine.md  — how to close (read only at the close)
+├── interim-packaging.md — how to package a session that goes on,
+│                         and how to rescue one
 ├── router.md           — skill router (only points, never explains)
 ├── agents.md           — map of the project's material
 ├── conventions.md      — working language and project conventions
@@ -189,9 +192,12 @@ Generate `closing/readme.md` from `templates/closing/readme.md` as soon as
 everything about the project zip: the sentence about it, and every line of
 the guard that handles `$P`).
 
+Generate `closing-routine.md` and `interim-packaging.md` from the
+templates of the same variant (standalone or external) as `setup.md`.
+
 When done (or at the end of each session if the migration spans
 multiple sessions), apply the session closing protocol described
-in the `setup.md` that has been generated or migrated (continuity
+in the `closing-routine.md` just generated (continuity
 check, archiving by copy, new handoff, packaging, and the startup
 file delivered loose). The check of handoffs in the outgoing zip
 needs an incoming state zip in the standard format; in the first
