@@ -5,7 +5,11 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
-## Unreleased
+## v5.10 — 18/12/2026
+
+A maintenance release of standard **v5**, with no new upgrade step. It
+matters to projects that run sessions in parallel branches; for the
+others, only the interim note changes.
 
 From a rehearsal of a rescue and of a merge of three branches, with the
 commands of the templates run as written. The rescue needed no change.
