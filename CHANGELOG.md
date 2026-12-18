@@ -5,6 +5,14 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
+## Unreleased
+
+**A new operation, `absorb`.** For merging one chain of sessions into
+another, for good. The chain that ends closes with a handoff written to
+the other, which takes over its history, its live threads and, above all,
+its standing duties. It comes from a real case, and was rehearsed with two
+made-up chains. Nothing changes in existing states.
+
 ## v5.10 — 18/12/2026
 
 A maintenance release of standard **v5**, with no new upgrade step. It

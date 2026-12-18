@@ -8,7 +8,7 @@ quickstart; the rest can be read in any order.
 | [Quickstart](quickstart.md) | Your first project, in five minutes. |
 | [Concepts](concepts.md) | State, handoffs, the router, skills — one paragraph each. |
 | [How a session works](sessions.md) | Start, work, close — and what to do when a session runs long. |
-| [Operations](operations.md) | Create, migrate, audit, update, upgrade: which one you need. |
+| [Operations](operations.md) | Create, migrate, audit, update, upgrade, absorb: which one you need. |
 | [Troubleshooting](troubleshooting.md) | Real problems that have happened, and their fixes. |
 | [Skill collections](skill-collections.md) | Reusable know-how for your projects, and how to publish your own. |
 

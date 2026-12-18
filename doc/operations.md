@@ -1,6 +1,6 @@
 # Operations
 
-Metaproject has five operations. Each is a document at the root of
+Metaproject has six operations. Each is a document at the root of
 the repository, written as instructions for Claude: you give Claude
 the framework and say *"follow `create.md`"* (or whichever applies),
 and it drives the session from there.
@@ -12,6 +12,7 @@ and it drives the session from there.
 | Check that a project follows the standard | [`audit.md`](../audit.md) | Claude lists what conforms and what deviates, comparing the state with the current templates and its skills with their sources. Then, if you want, it fixes the deviations you approve, one by one, and aligns the wording where yours says the same in other words. |
 | Bring a project's skills up to date | [`update.md`](../update.md) | Claude compares each skill with where it came from — Metaproject for core skills, its collection for imported ones — and asks you about every difference. |
 | Move a project to a newer version of the standard | [`upgrade.md`](../upgrade.md) | Claude applies the steps between versions (`upgrade3-4.md`, `upgrade4-5.md`…) one at a time, then offers to run `update`. |
+| Merge one project's chain of sessions into another's, for good | [`absorb.md`](../absorb.md) | The chain that ends closes with a handoff written to the other. The one that stays proposes what goes where, and moves it once you agree: the history whole, and only what is alive into daily use. |
 
 ## Which one, when
 
@@ -25,6 +26,10 @@ and it drives the session from there.
   release** (for instance v5.5): `audit`, and accept the fixes you want.
   `upgrade` proposes the same when it finds there is no hop to apply.
 - **A skill collection you use has published fixes:** `update`.
+- **Two projects that have become one:** `absorb`. If both go on, or if
+  you only ran several sessions of one project at the same time, it is not
+  this: for the second, see
+  [How a session works](sessions.md).
 
 ## Things all operations respect
 

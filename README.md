@@ -47,7 +47,7 @@ step.
 | [Quickstart](doc/quickstart.md) | Your first project, in five minutes. |
 | [Concepts](doc/concepts.md) | State, handoffs, the router, skills — one paragraph each. |
 | [How a session works](doc/sessions.md) | Start, work, close — and what to do when a session runs long. |
-| [Operations](doc/operations.md) | Create, migrate, audit, update, upgrade: which one you need. |
+| [Operations](doc/operations.md) | Create, migrate, audit, update, upgrade, absorb: which one you need. |
 | [Troubleshooting](doc/troubleshooting.md) | Real problems that have happened, and their fixes. |
 | [Skill collections](doc/skill-collections.md) | Reusable know-how for your projects, and how to publish your own. |
 | [Changelog](CHANGELOG.md) | What changed in each version. |
@@ -55,7 +55,8 @@ step.
 ## What is in this repository
 
 The documents at the root (`create.md`, `migrate.md`, `audit.md`,
-`update.md`, `upgrade.md` and the `upgradeN-M.md` steps) are
+`update.md`, `upgrade.md` with its `upgradeN-M.md` steps, and
+`absorb.md`) are
 **instructions for Claude**, not manuals for you: you ask Claude to
 follow one, and it drives the session. `templates/` holds the files
 a new state is made from, `skills/core/` the framework's own skills,
