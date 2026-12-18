@@ -5,9 +5,11 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
-## Unreleased
+## v5.9 — 18/12/2026
 
-From the feedback of several projects.
+A maintenance release of standard **v5**, with no new upgrade step,
+from the feedback of several projects, and tried in one of them before
+publishing.
 
 **A shorter startup.** Every session reads `setup.md` and the router
 at startup, and more than half of `setup.md` was needed only at
@@ -48,13 +50,16 @@ longer takes the newest upload for the incoming state. And the check of
 the outgoing zip compares the archived handoffs one by one, with their
 contents, instead of counting them.
 
+**`audit` looks for stale references**: mentions, anywhere in the
+state, of sections of `setup.md` that have moved.
+
 **If your state is already at v5**, it keeps working as it is. Run
 `audit`: it reports the old layout as a single deviation and, if you
 agree, moves the sections, keeping whatever your project had added to
-them; it also offers the title, the new convention, the
-branches and the new check.
-`write-handoff.md`, which now points to the new document, comes
-through `update`.
+them; it also offers the title, the new convention, the branches and
+the new check. `write-handoff.md`, which now points to the new
+document, comes through `update`. The startup file changes: from the
+next session on, upload the `readme.md` handed over at that close.
 
 ## v5.8 — 01/11/2026
 
