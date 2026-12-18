@@ -127,9 +127,13 @@ is, in `setup.md`. *Fixing* says how to move it.
 ### The closing routine, the intermediate packaging and the branches
 
 - Does `interim-packaging.md` have the procedure and the rescue from
-  an `interim-vN.md`?
+  an `interim-vN.md`? Does the note record the session's base in a
+  `Base:` line (after release 5.9)?
 - Does `parallel-branches.md` exist? A project that never runs
-  sessions in parallel may do without it, on purpose.
+  sessions in parallel may do without it, on purpose. If it exists,
+  does its merge make sure of the real base when the merging branch was
+  rescued (after release 5.9)? Without that, a merge can lose work
+  silently.
 - Does `closing-routine.md` include
   the v5 elements: continuity check before archiving, archiving
   **by copy** (not by move), `mkdir -p` of the output directory,

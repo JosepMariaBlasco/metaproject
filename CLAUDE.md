@@ -45,7 +45,7 @@ certain moments goes in a document read then, and `setup.md` says when.
 |---|---|---|
 | Current standard version | the `upgradeN-M.md` files | `templates/setup-*.md` (marker), `audit.md`, `upgrade.md`, `doc/concepts.md` (example marker) |
 | Startup: guarded unzip, upload folders (`find -H`), newest zip | `templates/closing/readme.md` | `templates/setup-*.md` (*Session startup*), `upgrade4-5.md`, `audit.md`, `README.md`, `doc/quickstart.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
-| The base of the session (`/home/claude/base-zips.txt`), written by the startup | `templates/closing/readme.md` | `templates/closing-routine-*.md` (its last check), `templates/parallel-branches.md`, `audit.md`, `upgrade4-5.md` |
+| The base of the session (`/home/claude/base-zips.txt`), written by the startup | `templates/closing/readme.md` | `templates/closing-routine-*.md` (its last check), `templates/interim-packaging-*.md` (the note's `Base:` line, and the rescue of a branch), `templates/parallel-branches.md`, `audit.md`, `upgrade4-5.md` |
 | Parallel branches: letters, the merging branch, the merge, the merge index read at startup, a branch's zip never deployed unasked | `templates/parallel-branches.md` | `templates/setup-*.md` (*Parallel branches*, *What to read on startup*), `templates/closing/readme.md`, `templates/closing-routine-*.md` (continuity), `audit.md`, `upgrade4-5.md`, `doc/sessions.md`, `doc/troubleshooting.md` |
 | The four startup reads | `templates/setup-*.md` (*What to read on startup*) | `templates/closing/readme.md`, `audit.md`, `upgrade4-5.md`, `doc/concepts.md`, `doc/sessions.md` |
 | A conversation title proposed at the start | `templates/closing/readme.md` | `audit.md`, `upgrade4-5.md`, `doc/sessions.md` |

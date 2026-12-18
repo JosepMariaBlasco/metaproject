@@ -13,7 +13,11 @@ numbers* in `closing-routine.md`).
 
 1. Write or update `/home/claude/state/interim-vM.md`: a short note —
    not a handoff — with what has been done so far, stating that the
-   session is still open.
+   session is still open. Give it a line `Base:` with the names of the
+   zips this session started from (`/home/claude/base-zips.txt`),
+   without the folder or any prefix the upload added. In a rescue, keep
+   the line the note already has: it names the base of the interrupted
+   session, which is still this one's.
 2. Package the state zip, complete, as
    `{{PROJECT_SLUG}}-state-YYYYMMDD-vM-interim.zip`, after removing
    any earlier interim zip from the output directory. Work on the
@@ -37,3 +41,8 @@ closes with vK's number — the handoff you read at startup is still
 the incoming one, so `closing-routine.md` applies unchanged, with vK
 as this session's number. At close, fold the content of
 `interim-vK.md` into the new handoff and delete the file.
+
+In the rescue of a **branch**, the zips you were given are not the base
+the branches share: that is the one in the note's `Base:` line. A merge
+needs it (`parallel-branches.md`, *Merging*); `base-zips.txt` still
+names the interim zips, which is what the close compares with.

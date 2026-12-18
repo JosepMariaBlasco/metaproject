@@ -5,6 +5,21 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
+## Unreleased
+
+From a rehearsal of a rescue and of a merge of three branches, with the
+commands of the templates run as written. The rescue needed no change.
+
+- **A merge by a rescued branch could lose work silently.** Its
+  `base-zips.txt` names its own interim zips, not the base the branches
+  share, so what it did before the interim packaging looked unchanged
+  and the other branch's version won, with no conflict. The interim note
+  now records the base (`Base:`), and the merge makes sure it has the
+  real one.
+- The merge says what to do with a file new in several branches, with
+  one deleted by a branch and changed by another, and with more than two
+  branches (one at a time).
+
 ## v5.9 — 18/12/2026
 
 A maintenance release of standard **v5**, with no new upgrade step,

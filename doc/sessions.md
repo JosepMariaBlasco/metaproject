@@ -105,7 +105,9 @@ v38c. To do it:
    a table of who is working on what.
 3. Close the others first. Their zips carry the letter (`…-v38b.zip`)
    and go to the **merging branch**: upload them there and ask it to
-   merge and close.
+   merge and close. If the merging branch was itself rescued from an
+   interim packaging, upload also the zips all the branches started from:
+   the merge needs them.
 4. The merging branch hands you the plain `…-v38.zip`. That is what
    starts the next session; if you upload a branch's zip by mistake, the
    startup stops and asks.
