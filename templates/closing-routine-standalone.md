@@ -51,7 +51,9 @@ a branch, or merges branches, read `parallel-branches.md` too.
 
   The second part lists anything in `handoffs/` that is not a
   handoff; the folder holds handoffs only. Tell the user about
-  anything it lists. A `readme.md` there was left by a state older than release
+  anything it lists, except a subfolder that the conventions or
+  `setup.md` record as the closed handoffs of another chain, absorbed
+  by this one. A `readme.md` there was left by a state older than release
   5.7: it can be removed with the user's agreement (`audit`
   offers it).
 

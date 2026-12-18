@@ -182,7 +182,9 @@ is, in `setup.md`. *Fixing* says how to move it.
   file the standard dropped in release 5.7: it restated the mechanics
   of the closing protocol and could drift from them, its name clashed with the
   startup file, and it sorted after the handoffs. Report it (*Fixing*
-  offers to remove it). Report anything else there too.
+  offers to remove it). Report anything else there too, except a
+  subfolder recorded in `setup.md` or in the conventions as the closed
+  handoffs of another chain, absorbed by this one: name it as known.
 
 ### Router
 
@@ -213,6 +215,15 @@ is, in `setup.md`. *Fixing* says how to move it.
   absolute paths in router tables (e.g. `/home/claude/state/skills/core/edit-todo.md`)
   so that Claude does not have to resolve anything at read time.
   Report any relative paths as deviations.
+
+### References to moved sections
+
+Search the whole state, outside `handoffs/`, for mentions of
+`setup.md` (`grep -rn 'setup\.md'`), and report each one that points
+to something that is no longer there: the closing steps, the
+procedure of the intermediate packaging and the branch protocol have
+their own documents since release 5.9. A state may have moved them
+long ago and still hold an old reference, in the to-do for instance.
 
 ### Skills against their upstreams
 

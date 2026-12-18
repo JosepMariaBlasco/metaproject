@@ -29,7 +29,9 @@ A branch works as any session does, with these additions.
   you need): stop and tell {{USER_NAME}}. If it is accepted, say so in
   your row and leave the other branch a note of what you changed, and
   where. In a repository, bring in the others' work before changing a
-  shared file, and again before pushing.
+  shared file, and again before pushing. If it is the user who commits
+  your files, compare the version you started from with the
+  repository's latest before handing them over.
 - **Lessons.** What you learn that the others need (a trap, a fix to
   something they also use) goes in the shared place, under *Lessons*,
   when you learn it, not at the close.
@@ -97,7 +99,7 @@ does, against the base.
 5. **Check, before packaging:** no conflict markers; every line each
    branch added is in the result, or was left out on purpose and the
    index says so; every claim left is explained in a branch handoff; no
-   `interim-*.md` in the state.
+   interim note (`interim-v*.md`) in the state.
 6. **Package** as `closing-routine.md` says, with the plain number
    (`…-vM.zip`). Its last check must list, as new, the incoming handoff
    and one handoff for each branch. Tell {{USER_NAME}} that only these

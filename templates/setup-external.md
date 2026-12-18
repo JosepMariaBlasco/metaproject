@@ -61,8 +61,9 @@ If this file exists, it holds feedback this project has recorded
 suggestion, a correction), waiting to be collected. Mention to the
 user that there is uncollected framework feedback and show the
 entries. Do not act on them as if they were tasks for this project,
-and do not empty the file on your own — it is cleared only when the
-user confirms the feedback has been carried back to the framework.
+and do not clear it on your own: an entry is removed only when the
+user confirms it has been carried back to the framework, and with the
+last entry the file itself is deleted.
 
 Entries get *into* this file during the session: when something
 comes up that is feedback for the framework rather than work for
