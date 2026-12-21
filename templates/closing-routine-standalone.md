@@ -26,7 +26,7 @@ a branch, or merges branches, read `parallel-branches.md` too.
   H=/home/claude/state/handoffs
   mkdir -p "$H"
   ls "$H" \
-    | sed -n 's/^handoff-[0-9]\{8\}-v\([1-9][0-9]*\)\.md$/\1/p' \
+    | sed -n 's/^handoff-[0-9]\{8\}-v\(0\|[1-9][0-9]*\)\.md$/\1/p' \
     | sort -n \
     | awk 'function gap(a, b) { print "missing: v" a (a < b ? " to v" b : "") }
            NR == 1 && $1 > 1    { gap(1, $1 - 1) }
@@ -34,7 +34,7 @@ a branch, or merges branches, read `parallel-branches.md` too.
            NR > 1 && $1 > p + 1 { gap(p + 1, $1 - 1) }
            { p = $1 }
            END { print (NR ? "highest archived: v" p : "no archived handoff") }'
-  ls -A "$H" | grep -v -E '^handoff-[0-9]{8}-v[1-9][0-9]*([a-z]|-recovered)?\.md$' \
+  ls -A "$H" | grep -v -E '^handoff-[0-9]{8}-v(0|[1-9][0-9]*)([a-z]|-recovered)?\.md$' \
     || echo "nothing else in handoffs/"
   ```
 
@@ -44,7 +44,8 @@ a branch, or merges branches, read `parallel-branches.md` too.
   so it is not counted twice, and the handoffs of a session run in
   branches (`vNa`, `vNb`…) only beside their index, `vN`. Confirm that nothing is missing or
   repeated and that the incoming handoff's number vN is exactly the
-  highest archived plus one (v1, if there is no archived handoff).
+  highest archived plus one (v1, if there is no archived handoff). A
+  chain whose first handoff is v0 is counted from there.
   If you find a gap or any other break in the sequence, **stop**: do
   not archive, do not package, do not close. Tell the user exactly
   what you found and wait for their explicit decision.
@@ -52,8 +53,9 @@ a branch, or merges branches, read `parallel-branches.md` too.
   The second part lists anything in `handoffs/` that is not a
   handoff; the folder holds handoffs only. Tell the user about
   anything it lists, except a subfolder that the conventions or
-  `setup.md` record as the closed handoffs of another chain, absorbed
-  by this one. A `readme.md` there was left by a state older than release
+  `setup.md` record as a closed chain of handoffs: another chain,
+  absorbed by this one, or this chain's own earlier numbering, kept
+  apart because its numbers repeat the present ones. A `readme.md` there was left by a state older than release
   5.7: it can be removed with the user's agreement (`audit`
   offers it).
 
@@ -149,6 +151,11 @@ a branch, or merges branches, read `parallel-branches.md` too.
   Nothing may be lost or changed, and the new ones must be exactly the
   handoff just archived, plus the tombstones and `-recovered` copies
   archived this session (and, in a merge, one for each branch).
+  The one exception is the close of the session that moved a closed
+  chain into a subfolder of `handoffs/` (see the second part of the
+  continuity check): each of its handoffs appears as lost at its old
+  path and new in the subfolder, with the same CRC. Check that they pair
+  up one to one, and say so in the handoff.
   Otherwise, stop and tell the user. If there is no incoming state zip
   (the first close of a project just created or migrated), skip this
   check.

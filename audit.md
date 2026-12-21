@@ -179,7 +179,8 @@ is, in `setup.md`. *Fixing* says how to move it.
   of a session)?
 - Is the sequence continuous? Run the command of the continuity
   check in the closing routine template and report any
-  number missing between v1 and the highest, or repeated. A gap is a lost handoff; report it, do not try to fill
+  number missing between v1 (or v0, in a chain that starts there) and
+  the highest, or repeated. A gap is a lost handoff; report it, do not try to fill
   it. (A *tombstone* — a `handoff-…-vK.md` titled `# Handoff vK —
   lost` — is a gap the user has already confirmed; it is not a
   deviation.)
@@ -189,8 +190,19 @@ is, in `setup.md`. *Fixing* says how to move it.
   of the closing protocol and could drift from them, its name clashed with the
   startup file, and it sorted after the handoffs. Report it (*Fixing*
   offers to remove it). Report anything else there too, except a
-  subfolder recorded in `setup.md` or in the conventions as the closed
-  handoffs of another chain, absorbed by this one: name it as known.
+  subfolder recorded in `setup.md` or in the conventions as a closed
+  chain of handoffs (another chain, absorbed by this one, or this
+  chain's own earlier numbering): name it as known.
+- Do numbers repeat because of an **earlier numbering**? A chain that
+  numbered its handoffs by day (before release 3.2 made the counter
+  absolute) and then started again at v1 has old handoffs whose numbers
+  repeat the present ones, all dated before the first handoff of the
+  present sequence. They are not a break, but the continuity check
+  reports them as `twice`, and every close would stop. Report it, and
+  propose (*Fixing*) to move them, unchanged, to a subfolder of
+  `handoffs/` (`handoffs/prehistory/`, say) and record it in `setup.md`
+  (*State files*) as a closed chain: its folder, its range of names and
+  dates, and that it is closed.
 
 ### Router
 
@@ -256,7 +268,7 @@ compared.
 - Does it define the working language?
 - Does it carry the standard conventions (v5): numeric dumps as
   files, intermediate packaging, deliveries to others first (since
-  release 5.9), and — if the project has a
+  release 5.9; since 5.11, saying that the user is one of the others), and — if the project has a
   repository — git attribution without session links? Report
   missing ones for visibility; the project may have dropped one on
   purpose.

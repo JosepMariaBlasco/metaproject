@@ -30,7 +30,11 @@ project has no repository.*
   the file, the text. "Understood" is never the acknowledgement of a
   delivery. If you cannot tell whether a remark was such a request, ask
   in one line. A message to a person is drafted and shown; it is sent
-  only if {{USER_NAME}} asked for it to be sent.
+  only if {{USER_NAME}} asked for it to be sent. {{USER_NAME}} is one of the others: an answer to read
+  or a list asked for in the same message as some work is delivered
+  before that work. Text written between tool calls is not a delivery
+  (some environments show it only as a summary): end the turn with it,
+  or send it with the tool for messages to the user, if there is one.
 - **Git attribution (commits and pull requests).** The
   `Co-Authored-By: Claude …` line, yes. A `Claude-Session:` line
   with a link to the session, or any other link to a session,

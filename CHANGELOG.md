@@ -20,6 +20,20 @@ new handoff is written, with the whole session in view. Josep Maria
 asked for it. In existing states it arrives through `audit`, which
 compares the routine with the templates.
 
+**Handoff v0, and an earlier numbering.** From two chains that applied
+5.10. The continuity check now accepts a first handoff numbered v0. A
+chain that numbered by day before 3.2 and then started again at v1 has
+old handoffs whose numbers repeat the present ones, and every close
+stopped: `audit` and `upgrade4-5` now recognise the case and propose
+moving them to a subfolder of `handoffs/`, recorded as a closed chain,
+like one absorbed from another chain; the close that moves them expects
+them in the check of the outgoing zip.
+
+**The user is one of the "others".** The rule *Deliveries to others come
+first* now says so: an answer or a list the user asked for together with
+some work comes before the work, and text written between tool calls,
+which some environments show only as a summary, is not a delivery.
+
 ## v5.10 — 18/12/2026
 
 A maintenance release of standard **v5**, with no new upgrade step. It

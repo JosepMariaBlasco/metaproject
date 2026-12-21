@@ -334,6 +334,18 @@ and, for each one the user confirms as lost for good, write the
 tombstone described in the closing protocol. Then the close can go
 ahead.
 
+If the check reports numbers `twice`, look at their dates first. Old
+handoffs whose numbers repeat the present ones, all dated before the
+first handoff of the present sequence, are an earlier numbering (a
+chain that numbered by day before v3.2, then started again at v1), not
+a break. Propose to move them, unchanged, to a subfolder of `handoffs/`
+(`handoffs/prehistory/`, say), and record it in `setup.md` (*State
+files*) as a closed chain: its folder, its range of names and dates,
+and that it is closed. The check then sees only the present sequence.
+At this session's close, the check of the outgoing zip lists them as
+lost at their old path and new in the subfolder, as the closing
+routine expects.
+
 ### 11. Done
 
 The state is now at v5. Control returns to the orchestrator. This
