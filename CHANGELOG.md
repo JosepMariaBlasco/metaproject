@@ -5,6 +5,14 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
+## Unreleased
+
+**A file moved out of `handoffs/` is not a lost handoff.** The check of
+the outgoing zip listed as lost a file that the continuity check had
+reported as not a handoff and that was moved out with the user's
+agreement. It is now an expected exception, named in the handoff. From
+the LLMs chain, applying 5.11.
+
 ## v5.11 — 21/12/2026
 
 A maintenance release of standard **v5**, with no new upgrade step.

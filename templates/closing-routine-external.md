@@ -153,11 +153,14 @@ a branch, or merges branches, read `parallel-branches.md` too.
   Nothing may be lost or changed, and the new ones must be exactly the
   handoff just archived, plus the tombstones and `-recovered` copies
   archived this session (and, in a merge, one for each branch).
-  The one exception is the close of the session that moved a closed
-  chain into a subfolder of `handoffs/` (see the second part of the
-  continuity check): each of its handoffs appears as lost at its old
-  path and new in the subfolder, with the same CRC. Check that they pair
-  up one to one, and say so in the handoff.
+  There are two exceptions, and the handoff names both. In the close
+  of the session that moved a closed chain into a subfolder of
+  `handoffs/` (see the second part of the continuity check), each of
+  its handoffs appears as lost at its old path and new in the
+  subfolder, with the same CRC: check that they pair up one to one.
+  And a file that the continuity check listed as not a handoff, and
+  that was moved out of `handoffs/` with the user's agreement, appears
+  as lost.
   Otherwise, stop and tell the user. If there is no incoming state zip
   (the first close of a project just created or migrated), skip this
   check.
