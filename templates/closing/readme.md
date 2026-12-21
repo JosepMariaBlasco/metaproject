@@ -99,7 +99,8 @@ not clear yet, propose the title when it is. With a yes, set it, if
 the environment has a tool to rename the conversation; if it has none,
 the proposed title is there to be copied by hand. If the topic changes
 later, you may propose another. Do not hold up the work for the
-answer.
+answer. At the close, the closing routine proposes a final title,
+with the whole session in view.
 
 If an edit of yours "reverts" to an old version mid-session, do NOT
 assume {{USER_NAME}} uploaded state again: it is the reinjection bug.

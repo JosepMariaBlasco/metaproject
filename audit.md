@@ -148,6 +148,8 @@ is, in `setup.md`. *Fixing* says how to move it.
   names delivered with the state zip, from a read-only source such as
   a download, under names that cannot be taken for a state zip or an
   interim zip?
+  Does it propose a final conversation title, once the new handoff is
+  written (since release 5.11)?
   A protocol that still says "archiving means moving" is on an older
   version.
 

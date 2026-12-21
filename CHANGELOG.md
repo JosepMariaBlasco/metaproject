@@ -13,6 +13,13 @@ the other, which takes over its history, its live threads and, above all,
 its standing duties. It comes from a real case, and was rehearsed with two
 made-up chains. Nothing changes in existing states.
 
+**A final title at the close.** The title proposed at the start is a
+guess: the session may turn out to be about something else, or about
+several things. The closing routine now proposes a final one, once the
+new handoff is written, with the whole session in view. Josep Maria
+asked for it. In existing states it arrives through `audit`, which
+compares the routine with the templates.
+
 ## v5.10 — 18/12/2026
 
 A maintenance release of standard **v5**, with no new upgrade step. It

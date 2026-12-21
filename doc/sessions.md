@@ -62,7 +62,9 @@ proposes it). When you ask, Claude reads the closing routine
    leaves a *tombstone* in its place — a short file that records the
    loss — so the history stays continuous.
 2. **Archives the current handoff by copy**, and only then writes the
-   new one, describing this session.
+   new one, describing this session. With the whole session in view,
+   it proposes a final title for the conversation, which may say
+   better than the first one what the session turned out to be.
 3. **Packages** the new state zip (and project zip, if standalone),
    and checks that no archived handoff went missing on the way.
 4. **Hands you** the zips and a fresh copy of `readme.md`.

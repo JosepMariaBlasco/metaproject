@@ -78,6 +78,20 @@ a branch, or merges branches, read `parallel-branches.md` too.
      number is vM). If an `interim-vM.md` exists, fold its content
      into the new handoff and delete it.
 
+* **Propose a final title for the conversation.** With the new
+  handoff written, the whole session is in view, as it was not when
+  a title was proposed at the start (see `closing/readme.md`): the
+  topic may have changed, or turned out to be several. Propose a
+  title of the same form, `<project> v<number> — <topic>`, with this
+  session's number, vM (with its letter in a branch), and as its
+  topic what the session actually did, as the handoff tells it: its
+  main result, or the two or three that matter, short enough to read
+  in the list of chats. If the current title already says that, say
+  so and propose none. With a yes, set it, if the environment has a
+  tool to rename the conversation; if it has none, the proposed title
+  is there to be copied by hand. Do not hold up the close for the
+  answer.
+
 * Package the complete state zip (all files in
   `/home/claude/state/`, not just the ones that changed). Name:
   `{{PROJECT_SLUG}}-state-YYYYMMDD-vM.zip` (this session's number,
