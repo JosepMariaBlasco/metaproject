@@ -5,7 +5,10 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
-## Unreleased
+## v5.11 — 21/12/2026
+
+A maintenance release of standard **v5**, with no new upgrade step.
+Existing states take it through `audit`.
 
 **A new operation, `absorb`.** For merging one chain of sessions into
 another, for good. The chain that ends closes with a handoff written to
