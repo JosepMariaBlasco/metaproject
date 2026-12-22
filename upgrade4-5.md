@@ -147,7 +147,7 @@ more than one (and say so), stop when there is none or when the
 newest is a branch's, and record what it deployed in
 `/home/claude/base-zips.txt`; the
 startup reads must be four — setup, handoff, conventions and
-router — followed by the proposal of a conversation title. Replacing
+router — followed by a provisional conversation title. Replacing
 the hand-adopted file with the template is usually simplest.
 
 Run the `find` of the guard, with the slug substituted, and check

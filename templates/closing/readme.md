@@ -88,18 +88,21 @@ deployed — read, in this order:
 The rest of state (`agents.md`, `todo.md`, `skills/`, `handoffs/`,
 etc.) is for on-demand reference; `setup.md` explains when.
 
-Once you have read them, and only once per session, **propose a title
-for the conversation** in the same reply in which you say where things
-stand, so that {{USER_NAME}} can tell sessions apart in the list of
-chats: `<project> v<number> — <topic>`, for instance `Novel v12 —
-chapter 3`. The number is this session's: the incoming handoff's
-plus one, with its letter in a branch (`v12b`), or, in a rescue, the
-interrupted session's. If the topic is
-not clear yet, propose the title when it is. With a yes, set it, if
-the environment has a tool to rename the conversation; if it has none,
-the proposed title is there to be copied by hand. If the topic changes
-later, you may propose another. Do not hold up the work for the
-answer. At the close, the closing routine proposes a final title,
+Once you have read them, and only once per session, **set a
+provisional title for the conversation**, so that {{USER_NAME}} can
+tell sessions apart in the list of chats: `<project> v<number>`, for
+instance `Novel v12`, with no topic yet. The number is this session's: the
+incoming handoff's plus one, with its letter in a branch (`v12b`),
+or, in a rescue, the interrupted session's. Set it without asking, if
+the environment has a tool to rename the conversation, and say so in
+the reply in which you say where things stand; if it has none, give
+it there to be copied by hand. Do not ask for a topic: a question
+left unanswered leaves anything in the title. When you understand
+what the session is about, which may take several turns, complete
+it, `<project> v<number> — <topic>` (`Novel v12 — chapter 3`), set the same way
+and said in one line; {{USER_NAME}} may ask for another. If the topic
+changes later, you may change it again. Never hold up the work for
+the title. At the close, the closing routine proposes the final one,
 with the whole session in view.
 
 If an edit of yours "reverts" to an old version mid-session, do NOT

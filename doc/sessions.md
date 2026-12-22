@@ -33,10 +33,11 @@ standalone) together with `readme.md`. Claude follows the readme:
    interim note — and tell you about any of them.
 
 Then Claude tells you where things stand, and you decide what to do.
-It also proposes a title for the conversation, such as `Novel v12 —
-chapter 3`, so that you can tell your sessions apart in the list of
-chats. If you agree, Claude sets it where the app lets it; otherwise
-you can copy it.
+It also gives the conversation a provisional title, such as
+`Novel v12`, so that you can tell your sessions apart in the list of
+chats, and completes it with the topic, `Novel v12 — chapter 3`,
+once it understands what the session is about. It sets them where the
+app lets it, without asking; otherwise you can copy them.
 
 ## Work
 
@@ -63,8 +64,9 @@ proposes it). When you ask, Claude reads the closing routine
    loss — so the history stays continuous.
 2. **Archives the current handoff by copy**, and only then writes the
    new one, describing this session. With the whole session in view,
-   it proposes a final title for the conversation, which may say
-   better than the first one what the session turned out to be.
+   it gives you a short summary and proposes a final title for the
+   conversation, and waits for your answer before packaging: what you
+   say then may still go into the handoff.
 3. **Packages** the new state zip (and project zip, if standalone),
    and checks that no archived handoff went missing on the way.
 4. **Hands you** the zips and a fresh copy of `readme.md`.

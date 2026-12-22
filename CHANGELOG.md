@@ -7,6 +7,17 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 
 ## Unreleased
 
+**The title of the conversation, in two steps; the close waits.** A
+title proposed at the start with a guessed topic, often left
+unanswered, stayed as it was. Now the startup sets a provisional title,
+`<project> vN`, without asking, and completes it with the topic once
+the session's subject is understood. At the close, after the new
+handoff is written, Claude gives a short summary of the session with
+the final title and waits for the answer before packaging, so that
+what comes up then can still go into the handoff; until now the
+question came after the files had been delivered. Josep Maria asked
+for it.
+
 **A file moved out of `handoffs/` is not a lost handoff.** The check of
 the outgoing zip listed as lost a file that the continuity check had
 reported as not a handoff and that was moved out with the user's

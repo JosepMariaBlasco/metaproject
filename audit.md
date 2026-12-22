@@ -148,8 +148,10 @@ is, in `setup.md`. *Fixing* says how to move it.
   names delivered with the state zip, from a read-only source such as
   a download, under names that cannot be taken for a state zip or an
   interim zip?
-  Does it propose a final conversation title, once the new handoff is
-  written (since release 5.11)?
+  Once the new handoff is written, does it summarise the session,
+  propose a final conversation title, and wait for the answer before
+  packaging (since release 5.12; in 5.11 it proposed the title
+  without waiting)?
   A protocol that still says "archiving means moving" is on an older
   version.
 
@@ -161,8 +163,11 @@ is, in `setup.md`. *Fixing* says how to move it.
   be a symbolic link)? Does its list of startup reads match the
   *What to read on startup* section of `setup.md`? In an external
   project, is it free of project-zip lines (a stray
-  project zip must not be unpacked over the project)? Does it ask for a
-  conversation title to be proposed at the start (since release 5.9)?
+  project zip must not be unpacked over the project)? Does it have a
+  provisional conversation title, `<project> v<number>`, set at the
+  start without asking, and completed with the topic once it is
+  understood (since release 5.12; from 5.9 to 5.11 a title with its
+  topic was proposed at the start)?
   Does its guard stop at a branch's zip and record what it deployed in
   `/home/claude/base-zips.txt` (since release 5.9)?
 - Ask the user whether the Claude project instructions still hold

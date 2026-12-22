@@ -90,19 +90,20 @@ a branch, or merges branches, read `parallel-branches.md` too.
      number is vM). If an `interim-vM.md` exists, fold its content
      into the new handoff and delete it.
 
-* **Propose a final title for the conversation.** With the new
-  handoff written, the whole session is in view, as it was not when
-  a title was proposed at the start (see `closing/readme.md`): the
-  topic may have changed, or turned out to be several. Propose a
-  title of the same form, `<project> v<number> — <topic>`, with this
-  session's number, vM (with its letter in a branch), and as its
-  topic what the session actually did, as the handoff tells it: its
-  main result, or the two or three that matter, short enough to read
-  in the list of chats. If the current title already says that, say
-  so and propose none. With a yes, set it, if the environment has a
-  tool to rename the conversation; if it has none, the proposed title
-  is there to be copied by hand. Do not hold up the close for the
-  answer.
+* **Summarise the session, propose its final title, and wait.** With
+  the new handoff written, the whole session is in view. Give
+  {{USER_NAME}} a short summary of it, as the handoff tells it (what
+  was done, what is left open), and propose a final title, of the form
+  `<project> v<number> — <topic>`, with this session's number, vM
+  (with its letter in a branch), and as its topic what the session
+  actually did: its main result, or the two or three that matter,
+  short enough to read in the list of chats. If the current title
+  already says that, say so. Then **wait for the answer before
+  packaging**: what follows may bring something for the handoff (a
+  correction, something left out, a decision). Add it to the new
+  handoff, and only then package. With a yes to the title, set it,
+  if the environment has a tool to rename the conversation; if it has
+  none, the proposed title is there to be copied by hand.
 
 * Package the complete state zip (all files in
   `/home/claude/state/`, not just the ones that changed). Name:
