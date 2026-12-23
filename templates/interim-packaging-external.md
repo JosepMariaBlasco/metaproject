@@ -20,7 +20,9 @@ numbers* in `closing-routine.md`).
    session, which is still this one's.
 2. Package the state zip, complete, as
    `{{PROJECT_SLUG}}-state-YYYYMMDD-vM-interim.zip`, after removing
-   any earlier interim zip from the output directory. Work on the
+   any earlier interim zip from the output directory (look first, and
+   remove in a command of its own, with the path written out, as
+   `closing-routine.md` explains). Work on the
    project itself leaves as *Project setup* in `setup.md` says: for a
    repository, committed and pushed; from a read-only source, the
    files it names packaged and delivered together with the interim

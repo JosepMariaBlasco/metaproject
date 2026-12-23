@@ -85,7 +85,7 @@ a branch, or merges branches, read `parallel-branches.md` too.
   {{USER_NAME}} a short summary of it, as the handoff tells it (what
   was done, what is left open), and propose a final title, of the form
   `<project> v<number> — <topic>`, with this session's number, vM
-  (with its letter in a branch), and as its topic what the session
+  (with its letter in a branch that does not merge), and as its topic what the session
   actually did: its main result, or the two or three that matter,
   short enough to read in the list of chats. If the current title
   already says that, say so. Then **wait for the answer before
@@ -109,12 +109,30 @@ a branch, or merges branches, read `parallel-branches.md` too.
   `/mnt/user-data/outputs` is also shown (at worst a file arrives
   twice). Package in `/mnt/user-data/outputs` as below; only if it
   cannot be written, use another writable directory (the session's
-  scratchpad, say) in every command of this document and of
-  `interim-packaging.md`.
+  scratchpad, say), written out in full in every command of this
+  document and of `interim-packaging.md`.
+
+  Remove this session's interim zips first, if there are any, in a
+  command of its own and with the path written out, never through a
+  shell variable: the environment's safety check refuses a whole
+  command whose `rm` target is a variable (were it empty, the target
+  would be `/`), and then nothing else in that command runs, the
+  packaging included. Look first:
+
+  ```bash
+  ls /mnt/user-data/outputs/*-interim.zip 2>/dev/null
+  ```
+
+  Only if that lists any, alone:
+
+  ```bash
+  rm -f /mnt/user-data/outputs/*-interim.zip
+  ```
+
+  Then package:
 
   ```bash
   mkdir -p /mnt/user-data/outputs
-  rm -f /mnt/user-data/outputs/*-interim.zip
   cd /home/claude && zip -r /mnt/user-data/outputs/{{PROJECT_SLUG}}-state-YYYYMMDD-vM.zip state/
   ```
 

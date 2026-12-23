@@ -21,7 +21,9 @@ numbers* in `closing-routine.md`).
 2. Package both zips, complete, as
    `{{PROJECT_SLUG}}-state-YYYYMMDD-vM-interim.zip` and
    `{{PROJECT_SLUG}}-project-YYYYMMDD-vM-interim.zip`, after
-   removing any earlier interim zips from the output directory.
+   removing any earlier interim zips from the output directory (look first, and
+   remove in a command of its own, with the path written out, as
+   `closing-routine.md` explains).
 3. Deliver them to the user (how to deliver, and where to package,
    as `closing-routine.md` says).
 

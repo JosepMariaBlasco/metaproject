@@ -92,8 +92,12 @@ Once you have read them, and only once per session, **set a
 provisional title for the conversation**, so that {{USER_NAME}} can
 tell sessions apart in the list of chats: `<project> v<number>`, for
 instance `Novel v12`, with no topic yet. The number is this session's: the
-incoming handoff's plus one, with its letter in a branch (`v12b`),
-or, in a rescue, the interrupted session's. Set it without asking, if
+incoming handoff's plus one, with its letter in a branch (`v12b`).
+Settle it after checking the inbox files, not before: if an
+`interim-vK.md` exists, this is a rescue, and the number is K. Only
+{{USER_NAME}} knows that a session is a branch: if you learn it after the
+title is set, correct the title at once, without asking. The merging
+branch closes vM, and its final title, like its zip, says vM. Set it without asking, if
 the environment has a tool to rename the conversation, and say so in
 the reply in which you say where things stand; if it has none, give
 it there to be copied by hand. Do not ask for a topic: a question

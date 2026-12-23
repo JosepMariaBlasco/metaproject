@@ -151,7 +151,9 @@ is, in `setup.md`. *Fixing* says how to move it.
   Once the new handoff is written, does it summarise the session,
   propose a final conversation title, and wait for the answer before
   packaging (since release 5.12; in 5.11 it proposed the title
-  without waiting)?
+  without waiting)? Does it remove interim zips only if there are any,
+  in a command of its own, with the path written out and no shell
+  variable (since release 5.12)?
   A protocol that still says "archiving means moving" is on an older
   version.
 
@@ -167,7 +169,9 @@ is, in `setup.md`. *Fixing* says how to move it.
   provisional conversation title, `<project> v<number>`, set at the
   start without asking, and completed with the topic once it is
   understood (since release 5.12; from 5.9 to 5.11 a title with its
-  topic was proposed at the start)?
+  topic was proposed at the start)? Does it settle the number after the
+  inbox files (a rescue keeps K; a branch learnt late is corrected at
+  once; the merging branch says vM), since release 5.12?
   Does its guard stop at a branch's zip and record what it deployed in
   `/home/claude/base-zips.txt` (since release 5.9)?
 - Ask the user whether the Claude project instructions still hold

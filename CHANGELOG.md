@@ -7,6 +7,19 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 
 ## Unreleased
 
+**The `rm` of the close, in a command of its own.** Sessions joined the
+close's steps in one command, with the output directory in a variable;
+the environment's safety check refused the whole command for its `rm`,
+and nothing in it ran, the packaging included. The routine now looks
+for interim zips first, removes them only if there are any, alone, with
+the path written out, and says why. From the ooSockets chain, which met
+it three times.
+
+**The number in the provisional title.** Now that it is set without
+asking, the startup settles it after the inbox files: a rescue keeps
+the interrupted session's number, a branch learnt late is corrected at
+once, and the merging branch's final title says vM. From the LLMs chain.
+
 **The title of the conversation, in two steps; the close waits.** A
 title proposed at the start with a guessed topic, often left
 unanswered, stayed as it was. Now the startup sets a provisional title,
