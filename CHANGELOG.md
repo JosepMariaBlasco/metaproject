@@ -5,7 +5,10 @@ Releases are numbered `vN.M`: `N` is the version of the standard
 `M` counts releases within it. A new `N` always comes with an
 `upgrade(N-1)-N.md` step that brings existing states up to date.
 
-## Unreleased
+## v5.12 — 23/12/2026
+
+A maintenance release of standard **v5**, with no new upgrade step.
+Existing states take it through `audit`.
 
 **The `rm` of the close, in a command of its own.** Sessions joined the
 close's steps in one command, with the output directory in a variable;
